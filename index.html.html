@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<title>Calculadora QoS Kawesqar</title>
+	<style>
+		:root {
+			color-scheme: light dark;
+			--bg-main: #0c1e3b;
+			--bg-card: #0f3460;
+			--bg-card-alt: #1a4a8a;
+			--bg-highlight: #0b6ab3;
+			--accent: #f9c80e;
+			--text-primary: #ffffff;
+			--text-muted: #d0d4da;
+			--border: rgba(255, 255, 255, 0.18);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: var(--bg-main);
+			color: var(--text-primary);
+			padding: 24px;
+		}
+
+		main {
+			max-width: 1400px;
+			margin: 0 auto;
+			display: grid;
+			gap: 24px;
+		}
+
+		h1 {
+			margin: 0 0 12px 0;
+			font-size: 24px;
+			letter-spacing: 0.5px;
+			text-transform: uppercase;
+		}
+
+		h2 {
+			margin: 0 0 16px 0;
+			font-size: 20px;
+			text-transform: uppercase;
+			letter-spacing: 0.3px;
+		}
+
+		h3 {
+			margin: 0 0 12px 0;
+			font-size: 16px;
+			text-transform: uppercase;
+			letter-spacing: 0.2px;
+		}
+
+		p {
+			margin: 0 0 12px 0;
+			color: var(--text-muted);
+		}
+
+		.card {
+			background: var(--bg-card);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 20px;
+			box-shadow: 0 18px 32px rgba(0, 0, 0, 0.35);
+		}
+
+		.card.alt {
+			background: var(--bg-card-alt);
+		}
+
+		.grid-two {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 18px;
+		}
+
+		.input-group {
+			display: grid;
+			gap: 8px;
+			background: rgba(255, 255, 255, 0.04);
+			border-radius: 10px;
+			padding: 14px;
+		}
+
+		.group-legend {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 12px;
+			margin-top: 16px;
+		}
+
+		.legend-card {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 12px 16px;
+			border-radius: 10px;
+			border: 1px solid var(--border);
+			background: rgba(255, 255, 255, 0.05);
+			font-size: 14px;
+			letter-spacing: 0.4px;
+		}
+
+		.legend-label {
+			font-weight: 600;
+			text-transform: uppercase;
+		}
+
+		.legend-detail {
+			color: var(--accent);
+			font-size: 13px;
+		}
+
+		.input-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+			gap: 12px;
+		}
+
+		label {
+			font-size: 13px;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			color: var(--text-muted);
+		}
+
+		input, select {
+			width: 100%;
+			padding: 10px;
+			border-radius: 8px;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			background: rgba(12, 30, 59, 0.5);
+			color: var(--text-primary);
+			font-size: 15px;
+		}
+
+		button {
+			cursor: pointer;
+			padding: 10px 18px;
+			border-radius: 8px;
+			border: 1px solid rgba(255, 255, 255, 0.35);
+			background: rgba(249, 200, 14, 0.15);
+			color: var(--text-primary);
+			font-weight: 600;
+			letter-spacing: 0.4px;
+			text-transform: uppercase;
+		}
+
+		button:hover {
+			background: rgba(249, 200, 14, 0.25);
+		}
+
+		input[type="number"]::-webkit-inner-spin-button,
+		input[type="number"]::-webkit-outer-spin-button {
+			opacity: 0.6;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 12px;
+		}
+
+		th, td {
+			padding: 10px;
+			border: 1px solid rgba(255, 255, 255, 0.18);
+			font-size: 14px;
+			text-align: left;
+		}
+
+		th {
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			background: rgba(0, 0, 0, 0.15);
+		}
+
+		td span[data-field] {
+			font-variant-numeric: tabular-nums;
+		}
+
+		.note {
+			font-size: 12px;
+			color: var(--accent);
+			text-transform: uppercase;
+			letter-spacing: 0.4px;
+		}
+
+		.badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 6px 10px;
+			border-radius: 999px;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			font-size: 12px;
+			letter-spacing: 0.4px;
+			text-transform: uppercase;
+		}
+
+		.table-title {
+			margin-top: 24px;
+			font-weight: 600;
+			letter-spacing: 0.4px;
+			text-transform: uppercase;
+			font-size: 15px;
+		}
+
+		.vlan-table {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 12px;
+		}
+
+		.vlan-table .header {
+			background: rgba(0, 0, 0, 0.3);
+			padding: 8px;
+			border-radius: 8px 8px 0 0;
+			text-align: center;
+			font-weight: 600;
+			text-transform: uppercase;
+		}
+
+		.vlan-table ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			background: rgba(255, 255, 255, 0.04);
+			border-radius: 0 0 8px 8px;
+			border: 1px solid rgba(255, 255, 255, 0.18);
+		}
+
+		.vlan-table li {
+			padding: 9px 12px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+			font-size: 13px;
+		}
+
+		.vlan-table li:last-child {
+			border-bottom: none;
+		}
+
+		.warning {
+			margin-top: 16px;
+			padding: 12px 14px;
+			border-radius: 10px;
+			background: rgba(249, 200, 14, 0.1);
+			border: 1px solid rgba(249, 200, 14, 0.35);
+			color: var(--accent);
+			font-size: 13px;
+			letter-spacing: 0.4px;
+			text-transform: uppercase;
+		}
+
+		.grid-three {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 12px;
+		}
+
+		.tab-bar {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			margin: 12px 0;
+		}
+
+		.tab-button {
+			background: rgba(255, 255, 255, 0.08);
+			border-radius: 999px;
+			padding: 8px 18px;
+			border: 1px solid rgba(255, 255, 255, 0.25);
+			color: var(--text-primary);
+		}
+
+		.tab-button.active {
+			background: var(--accent);
+			color: #0c1e3b;
+			border-color: var(--accent);
+		}
+
+		.tab-content {
+			display: none;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 24px;
+		}
+
+		.tab-content.active {
+			display: grid;
+		}
+
+		.table-wrapper {
+			overflow-x: auto;
+			margin-top: 16px;
+		}
+
+		.modal-backdrop {
+			position: fixed;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.65);
+			display: none;
+			justify-content: center;
+			align-items: center;
+			padding: 24px;
+			z-index: 999;
+		}
+
+		.modal-backdrop.show {
+			display: flex;
+		}
+
+		.modal {
+			background: var(--bg-card);
+			border-radius: 16px;
+			max-width: 960px;
+			width: 100%;
+			max-height: 90vh;
+			overflow: auto;
+			padding: 24px;
+			border: 1px solid rgba(255, 255, 255, 0.3);
+			box-shadow: 0 28px 48px rgba(0, 0, 0, 0.5);
+		}
+
+		.modal header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 16px;
+		}
+
+		.modal header h3 {
+			margin: 0;
+		}
+
+		.modal header button {
+			border-color: rgba(255, 255, 255, 0.2);
+			background: rgba(255, 255, 255, 0.08);
+			font-size: 12px;
+			padding: 6px 12px;
+		}
+
+		.modal header button:hover {
+			background: rgba(255, 255, 255, 0.15);
+		}
+
+		.command-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 18px;
+		}
+
+		.command-column {
+			background: var(--bg-card-alt);
+			border-radius: 12px;
+			padding: 18px;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			display: grid;
+			gap: 16px;
+		}
+
+		.command-column h4 {
+			margin: 0;
+			text-transform: uppercase;
+			font-size: 16px;
+			letter-spacing: 0.5px;
+		}
+
+		.command-group h5 {
+			margin: 0 0 6px 0;
+			text-transform: uppercase;
+			font-size: 13px;
+			letter-spacing: 0.4px;
+			color: var(--text-muted);
+		}
+
+		.command-group ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			gap: 4px;
+			font-size: 13px;
+		}
+
+		@media (max-width: 1100px) {
+			.command-grid {
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+			}
+		}
+
+		.equipment-section {
+			margin-top: 18px;
+		}
+
+		.equipment-section h4 {
+			margin: 0 0 10px 0;
+			text-transform: uppercase;
+			letter-spacing: 0.4px;
+			font-size: 14px;
+		}
+
+		.equipment-section table {
+			margin-top: 6px;
+		}
+
+		footer {
+			margin: 32px auto 0;
+			max-width: 1400px;
+			text-align: center;
+			font-size: 13px;
+			letter-spacing: 0.3px;
+			color: var(--text-muted);
+		}
+
+		footer span {
+			display: block;
+			margin-top: 6px;
+			font-size: 12px;
+			color: var(--text-muted);
+		}
+
+		@media (max-width: 900px) {
+			body {
+				padding: 16px;
+			}
+
+			h1 {
+				font-size: 20px;
+			}
+
+			th, td {
+				font-size: 13px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<header>
+			<h1>Calculadora QoS V5 Kawesqar</h1>		</header>
+		<nav class="tab-bar">
+			<button type="button" class="tab-button active" data-target="kawesqarSection">Entel Kawesqar</button>
+			<button type="button" class="tab-button" data-target="onnetSection">Red OnNet</button>
+			<button type="button" class="tab-button" data-target="peOltSection">PE-OLT OnNet</button>
+		</nav>
+
+		<div id="kawesqarSection" class="tab-content active">
+		<section class="card">
+			<h2>ACCE MPLS - TRUNKIP</h2>
+			<div class="grid-two">
+				<div class="input-group">
+					<h3>Datos (insertar valores)</h3>
+					<div class="input-grid">
+						<div>
+							<label for="classSpeedValue">Velocidad Clase</label>
+							<input id="classSpeedValue" type="number" value="100" min="0" step="0.01">
+						</div>
+						<div>
+							<label for="classSpeedUnit">Unidad</label>
+							<select id="classSpeedUnit">
+								<option value="Mbps" selected>Mbps</option>
+								<option value="Kbps">Kbps</option>
+							</select>
+						</div>
+						<div>
+							<label for="voipChannels">Canales VOIP (cantidad)</label>
+							<input id="voipChannels" type="number" value="11" min="0" step="1">
+						</div>
+						<div>
+							<label for="codec">Codec</label>
+							<select id="codec">
+								<option value="g711" selected>Canales VOIP G.711</option>
+								<option value="g723">Canales VOIP G.723</option>
+								<option value="g729">Canales VOIP G.729</option>
+								<option value="none">&mdash; Sin voz</option>
+							</select>
+						</div>
+						<div>
+							<label for="videoCount">Video conferencia (cantidad)</label>
+							<input id="videoCount" type="number" value="1" min="0" step="1">
+						</div>
+						<div>
+							<label for="videoRate">Video conferencia (Kbps)</label>
+							<input id="videoRate" type="number" value="1024" min="0" step="1">
+						</div>
+						<div>
+							<label for="dataCount">Datagold (cantidad)</label>
+							<input id="dataCount" type="number" value="0" min="0" step="1">
+						</div>
+						<div>
+							<label for="dataRate">Datagold (Kbps)</label>
+							<input id="dataRate" type="number" value="1024" min="0" step="1">
+						</div>
+						<div>
+							<label for="policyPrefix">Prefijo cliente (Policy)</label>
+							<input id="policyPrefix" type="text" value="11" maxlength="20">
+						</div>
+						<div>
+							<label for="customerName">Nombre cliente (Huawei)</label>
+							<input id="customerName" type="text" value="SIGLA" maxlength="40">
+						</div>
+						<div>
+							<label for="serviceTag">Etiqueta servicio (Huawei)</label>
+							<input id="serviceTag" type="text" value="CS" maxlength="20">
+						</div>
+					</div>
+				</div>
+				<div class="input-group">
+					<h3>Cálculo de datos</h3>
+                    <p class="note">Recuerda que los datos en Kbps para Video y Data no se modifican automáticamente.</p>
+					<table>
+						<tbody>
+						<tr>
+							<th>Velocidad Clase (x1,05)</th>
+							<td><span data-field="classSpeed105Kbps">0</span> Kbps</td>
+						</tr>
+						<tr>
+							<th>Velocidad Clase</th>
+							<td><span data-field="classSpeedKbps">0</span> Kbps</td>
+						</tr>
+						<tr>
+							<th>Canales VOIP</th>
+							<td><span data-field="voipKbps">0</span> Kbps</td>
+						</tr>
+						<tr>
+							<th>Videoconferencia</th>
+							<td><span data-field="videoKbps">0</span> Kbps</td>
+						</tr>
+						<tr>
+							<th>Datagold</th>
+							<td><span data-field="dataKbps">0</span> Kbps</td>
+						</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<div class="grid-two" style="margin-top: 20px;">
+				<div class="card alt">
+					<h3>CODEC</h3>
+                    <p class="note">Selecciona el codec acorde a la OTT.</p>
+					<table>
+						<thead>
+							<tr><th>Codec</th><th>Kbps / Canal</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>CODEC G.729</td><td>45 Kbps</td></tr>
+							<tr><td>CODEC G.723</td><td>35 Kbps</td></tr>
+							<tr><td>CODEC G.711</td><td>90 Kbps</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="card alt">
+					<h3>MASK IP</h3>
+					<ul class="badge" style="flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0;">
+					<li>Loopback TRKIP (/32)</li>
+					</ul>
+					<ul class="badge" style="flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0;">
+					<li>WAN MPLS TRKIP (/30)</li>
+					</ul>
+					<ul class="badge" style="flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0;">
+						<li>LAN MPLS TRKIP REG(/28) STG(/27)</li>
+					</ul>
+				</div>
+			</div>
+
+			<h3 style="margin-top: 26px;">Equipos Cisco / Huawei</h3>
+			<div class="grid-two">
+				<div class="card alt">
+					<h4 style="margin:0 0 14px 0; text-transform: uppercase; font-size: 15px;">Cisco 12000 / 12.X</h4>
+					<table>
+						<tbody>
+						<tr><th>Velocidad Clase / shape average</th><td><span data-field="c12000ShapeBits">0</span> bits</td></tr>
+						<tr><th>VOIP</th><td><span data-field="c12000VoipBits">0</span> bits</td></tr>
+						<tr><th>Videoconferencia (remaining %)</th><td><span data-field="c12000VideoRemain">0</span> %</td></tr>
+						<tr><th>Datagold (remaining %)</th><td><span data-field="c12000DataRemain">0</span> %</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="card alt">
+					<h4 style="margin:0 0 14px 0; text-transform: uppercase; font-size: 15px;">Cisco 7200</h4>
+					<table>
+						<tbody>
+						<tr><th>Velocidad Clase / shape average</th><td><span data-field="c7200ShapeBits">0</span> bits</td></tr>
+						<tr><th>VOIP</th><td><span data-field="c7200VoipKbps">0</span> Kbps</td></tr>
+						<tr><th>Videoconferencia (remaining %)</th><td><span data-field="c7200VideoRemain">0</span> %</td></tr>
+						<tr><th>Datagold (remaining %)</th><td><span data-field="c7200DataRemain">0</span> %</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<div class="grid-two" style="margin-top: 18px;">
+				<div class="card alt">
+					<h4 style="margin:0 0 14px 0; text-transform: uppercase; font-size: 15px;">Cisco 7200 ATM</h4>
+					<table>
+						<tbody>
+						<tr><th>Velocidad Clase</th><td><span data-field="c7200AtmClass">0</span> Kbps</td></tr>
+						<tr><th>Policy map VoIP</th><td><span data-field="c7200AtmVoip">0</span> Kbps</td></tr>
+						<tr><th>Bandwidth</th><td><span data-field="c7200AtmBandwidth">0</span> Kbps</td></tr>
+						<tr><th>Vbr-rt</th><td><span data-field="c7200AtmVbr">0</span> Kbps</td></tr>
+						<tr><th>Videoconferencia (remaining %)</th><td><span data-field="c7200AtmVideoRemain">0</span> %</td></tr>
+						<tr><th>Datagold (remaining %)</th><td><span data-field="c7200AtmDataRemain">0</span> %</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="card alt">
+					<h4 style="margin:0 0 14px 0; text-transform: uppercase; font-size: 15px;">Huawei 5200</h4>
+					<table>
+						<tbody>
+						<tr><th>Velocidad Clase</th><td><span data-field="h5200Class">0</span> Kbps</td></tr>
+						<tr><th>VOIP</th><td><span data-field="h5200Voip">0</span> Kbps</td></tr>
+						<tr><th>Videoconferencia</th><td><span data-field="h5200Video">0</span> Kbps</td></tr>
+						<tr><th>Datagold</th><td><span data-field="h5200Data">0</span> Kbps</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<div class="grid-two" style="margin-top: 18px;">
+				<div class="card alt">
+					<h4 style="margin:0 0 14px 0; text-transform: uppercase; font-size: 15px;">Huawei NE40 X3/X8 &amp; NE8000</h4>
+					<table>
+						<tbody>
+						<tr><th>VOIP</th><td><span data-field="ne40VoipPercent">0</span> %</td></tr>
+						<tr><th>Videoconferencia</th><td><span data-field="ne40VideoPercent">0</span> %</td></tr>
+						<tr><th>Datagold</th><td><span data-field="ne40DataPercent">0</span> %</td></tr>
+						<tr><th>Best Effort</th><td><span data-field="ne40BePercent">0</span> %</td></tr>
+						<tr><th>Cir</th><td><span data-field="ne40Cir">0</span> Kbps</td></tr>
+						<tr><th>Pir</th><td><span data-field="ne40Pir">0</span> Kbps</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="card alt">
+					<h4 style="margin:0 0 14px 0; text-transform: uppercase; font-size: 15px;">Cisco ASR9010</h4>
+					<table>
+						<tbody>
+						<tr><th>BW_VOIP</th><td><span data-field="asrVoipKbps">0</span> Kbps</td></tr>
+						<tr><th>VOIP</th><td><span data-field="asrVoipPercent">0</span> %</td></tr>
+						<tr><th>Videoconferencia</th><td><span data-field="asrVideoPercent">0</span> %</td></tr>
+						<tr><th>Datagold</th><td><span data-field="asrDataPercent">0</span> %</td></tr>
+						<tr><th>Best Effort</th><td><span data-field="asrBePercent">0</span> %</td></tr>
+						<tr><th>Velocidad Clase / shape average (CIR)</th><td><span data-field="asrCir">0</span> Kbps</td></tr>
+						<tr><th>Velocidad Clase / shape average (PIR)</th><td><span data-field="asrPir">0</span> Kbps</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<h3 class="table-title">Nombre de policies</h3>
+			<div class="grid-three">
+				<div class="card alt">
+					<h4 style="margin:0 0 10px 0; text-transform: uppercase; font-size: 15px;">Policy Cisco 12000 / 12.X</h4>
+					<p class="badge">Policy: <span data-field="policyCisco12k">&mdash;</span></p>
+				</div>
+				<div class="card alt">
+					<h4 style="margin:0 0 10px 0; text-transform: uppercase; font-size: 15px;">Policy Cisco ATM</h4>
+					<p class="badge">Policy: <span data-field="policyCiscoAtm">&mdash;</span></p>
+				</div>
+				<div class="card alt">
+					<h4 style="margin:0 0 10px 0; text-transform: uppercase; font-size: 15px;">Policy Huawei NE40</h4>
+					<p class="badge">Policy: <span data-field="policyHuaweiNe40">&mdash;</span></p>
+				</div>
+			</div>
+		</section>
+
+		<section class="card">
+			<h2>Internet Dedicado</h2>
+			<div class="grid-two">
+				<div class="input-group">
+					<h3>Datos (insertar valores)</h3>
+					<div class="input-grid">
+						<div>
+							<label for="bwNational">BW Nacional (Mbps)</label>
+							<input id="bwNational" type="number" value="500" min="0" step="0.01">
+						</div>
+						<div>
+							<label for="bwInternational">BW Internacional (Mbps)</label>
+							<input id="bwInternational" type="number" value="500" min="0" step="0.01">
+						</div>
+						<div>
+							<label for="bwNationalPercent">BW Nacional (%)</label>
+							<input id="bwNationalPercent" type="number" value="5" min="0" max="100" step="1">
+						</div>
+						<div>
+							<label for="bwInternationalPercent">BW Internacional (%)</label>
+							<input id="bwInternationalPercent" type="number" value="95" min="0" max="100" step="1">
+						</div>
+					</div>
+				</div>
+				<div class="input-group">
+					<h3>Mask IP</h3>
+					<ul class="badge" style="flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0;">
+						<li>Internet Acceso WAN (/30)</li>
+					</ul>
+					<ul class="badge" style="flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0;">
+						<li>LAN Dedicado (/30)(/29)(/28)(/27)(/26)(/25)(/24)</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="grid-two" style="margin-top: 16px;">
+				<div class="card alt">
+					<h3>Cálculo de datos</h3>
+					<table>
+						<tbody>
+						<tr><th>BW Nacional PIR (x1,05)</th><td><span data-field="bwNationalPir">0</span> Kbps</td></tr>
+						<tr><th>BW Internacional PIR (x1,05)</th><td><span data-field="bwInternationalPir">0</span> Kbps</td></tr>
+						<tr><th>BW Nacional CIR (10%)</th><td><span data-field="bwNationalCir">0</span> Kbps</td></tr>
+						<tr><th>BW Internacional CIR (10%)</th><td><span data-field="bwInternationalCir">0</span> Kbps</td></tr>
+						<tr><th>BW Nacional</th><td><span data-field="bwNationalKbps">0</span> Kbps</td></tr>
+						<tr><th>BW Internacional</th><td><span data-field="bwInternationalKbps">0</span> Kbps</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="card alt">
+					<h3>Parámetros de ráfagas</h3>
+					<table>
+						<thead>
+							<tr><th>&nbsp;</th><th>Average Rate (bps)</th><th>Normal Burst Size (bps)</th><th>Exceeded Burst Size (bps)</th></tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th>BW Nacional</th>
+								<td><span data-field="bwNationalAvg">0</span></td>
+								<td><span data-field="bwNationalBurst">0</span></td>
+								<td><span data-field="bwNationalExceeded">0</span></td>
+							</tr>
+							<tr>
+								<th>BW Internacional</th>
+								<td><span data-field="bwInternationalAvg">0</span></td>
+								<td><span data-field="bwInternationalBurst">0</span></td>
+								<td><span data-field="bwInternationalExceeded">0</span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<section class="card">
+			<h2>Nombre de VLANs según acceso</h2>
+			<div class="vlan-table">
+				<div>
+					<div class="header">ACCE-MPLS</div>
+					<ul>
+						<li>ZTE &mdash; <span data-field="vlanMplsZte">SIGLA#M_ZTE#CODIGODESERVICIO</span></li>
+						<li>WIMAX &mdash; <span data-field="vlanMplsWimax">SIGLA#M_WMAX#CODIGODESERVICIO</span></li>
+						<li>ETH10/100 &mdash; <span data-field="vlanMplsEth">SIGLA#M#CODIGODESERVICIO</span></li>
+						<li>RAISECOM &mdash; <span data-field="vlanMplsRaisecom">SIGLA#M_RCOM#CODIGODESERVICIO</span></li>
+						<li>HUAWEI-HUA &mdash; <span data-field="vlanMplsHuawei">SIGLA#M_UA#CODIGODESERVICIO</span></li>
+						<li>GPON &mdash; <span data-field="vlanMplsGpon">SIGLA#M_GPON#CODIGODESERVICIO</span></li>
+					</ul>
+				</div>
+				<div>
+					<div class="header">INTE-DEDI</div>
+					<ul>
+						<li>ZTE &mdash; <span data-field="vlanInteZte">SIGLA#INTE_ZTE#CODIGODESERVICIO</span></li>
+						<li>WIMAX &mdash; <span data-field="vlanInteWimax">SIGLA#INTE_WMAX#CODIGODESERVICIO</span></li>
+						<li>ETH10/100 &mdash; <span data-field="vlanInteEth">SIGLA#I#CODIGODESERVICIO</span></li>
+						<li>RAISECOM &mdash; <span data-field="vlanInteRaisecom">SIGLA#I_RCOM#CODIGODESERVICIO</span></li>
+						<li>HUAWEI-HUA &mdash; <span data-field="vlanInteHuawei">SIGLA#I_UA#CODIGODESERVICIO</span></li>
+						<li>GPON &mdash; <span data-field="vlanInteGpon">SIGLA#I_GPON#CODIGODESERVICIO</span></li>
+					</ul>
+				</div>
+				<div>
+					<div class="header">VPN Layer 2</div>
+					<ul>
+						<li>Independiente del tipo de puerta, el rótulo debe quedar:</li>
+						<li><span data-field="vlanVpn">SIGLA#VPNL2#CODIGODESERVICIO</span></li>
+					</ul>
+				</div>
+			</div>
+			<div class="warning">Eliminar todas las politicas que no correspondan al servicio configurado en el PE.</div>
+			<div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+				<button id="openEquipmentTable">Mostrar tabla de equipos por producto</button>
+				<button id="openCommandCenter">Comandería Kawesqar</button>
+			</div>
+		</section>
+		</div>
+
+		<div id="onnetSection" class="tab-content">
+			<section class="card">
+				<h2>Red OnNet - Perfiles Comerciales</h2>
+				<p class="note">Filtra por tecnología, grupo o texto libre para encontrar el perfil correspondiente.</p>
+				<div class="input-group">
+					<h3>Filtros</h3>
+					<div class="input-grid">
+						<div>
+							<label for="onnetTech">Producto</label>
+							<select id="onnetTech"></select>
+						</div>
+						<div>
+							<label for="onnetGroup">Grupo</label>
+							<select id="onnetGroup"></select>
+						</div>
+						<div>
+							<label for="onnetSearch">Buscar</label>
+							<input id="onnetSearch" type="text" placeholder="Nombre de perfil, QoS, gemport...">
+						</div>
+						<div>
+							<label>&nbsp;</label>
+							<button type="button" id="onnetReset">Limpiar filtros</button>
+						</div>
+					</div>
+				</div>
+				<p class="note" id="onnetSummary">Cargando perfiles...</p>
+				<div class="group-legend" aria-label="Referencia de grupos">
+					<div class="legend-card">
+						<span class="legend-label">Grupo A</span>
+						<span class="legend-detail">Asegurado 100%</span>
+					</div>
+					<div class="legend-card">
+						<span class="legend-label">Grupo B</span>
+						<span class="legend-detail">Asegurado 10%</span>
+					</div>
+					<div class="legend-card">
+						<span class="legend-label">Grupo C</span>
+						<span class="legend-detail">Voz</span>
+					</div>
+					<div class="legend-card">
+						<span class="legend-label">Grupo D</span>
+						<span class="legend-detail">Best Effort</span>
+					</div>
+				</div>
+				<div class="table-wrapper">
+					<table>
+						<thead>
+							<tr>
+								<th>Producto</th>
+								<th>Grupo</th>
+								<th>Perfil Comercial</th>
+								<th>LINE-PROFILE HUAWEI</th>
+								<th>SRV-PROFILE HUAWEI</th>
+								<th>Tecnología</th>
+								<th>speedPlan</th>
+								<th>downLink</th>
+								<th>upLink</th>
+								<th>fixedBW</th>
+								<th>garanteedBW</th>
+						</thead>
+						<tbody id="onnetTableBody">
+							<tr><td colspan="13">Sin datos.</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+
+		<div id="peOltSection" class="tab-content">
+			<section class="card">
+				<h2>PE-OLT OnNet</h2>
+				<p class="note">Listado de relaciones PE y OLT disponibles para la red OnNet.</p>
+				<div class="input-group">
+					<h3>Filtros</h3>
+					<div class="input-grid">
+						<div>
+							<label for="peOltPeSelect">PE</label>
+							<select id="peOltPeSelect"></select>
+						</div>
+						<div>
+							<label for="peOltOltSelect">OLT</label>
+							<select id="peOltOltSelect"></select>
+						</div>
+						<div>
+							<label for="peOltSearch">Buscar</label>
+							<input type="text" id="peOltSearch" placeholder="PE, Trunk u OLT" />
+						</div>
+						<div>
+							<label>&nbsp;</label>
+							<button type="button" id="peOltReset">Limpiar filtros</button>
+						</div>
+					</div>
+				</div>
+				<p class="note" id="peOltSummary">Cargando enlaces...</p>
+				<div class="table-wrapper">
+					<table>
+						<thead>
+							<tr>
+								<th>PE</th>
+								<th>Trunk/Bundle</th>
+								<th>OLT</th>
+							</tr>
+						</thead>
+						<tbody id="peOltTableBody">
+							<tr>
+								<td colspan="3">Sin datos.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+
+		</main>
+
+	<footer>
+		Desarrollado por: Gerardo Rodríguez (gmrodriguez@entel.cl) | Felipe Zarate (fzarate@entel.cl) | CESOP - ECC
+		<span>&copy; 2025 - Herramienta de Automatización para Politicas de Kawesqar</span>
+	</footer>
+
+	<div class="modal-backdrop" id="equipmentModal">
+		<div class="modal">
+			<header>
+				<h3>Tabla de modelos y códigos Kawesqar</h3>
+				<button type="button" id="closeEquipmentTable">Cerrar</button>
+			</header>
+			<div class="warning" style="margin-top:0;">Eliminar todas las policies que no correspondan al servicio en el PE.</div>
+			<div class="equipment-section">
+				<h4>Trunk IP</h4>
+				<table>
+					<thead>
+						<tr>
+							<th>Rango de velocidad de enlace</th>
+							<th>Modelo router</th>
+							<th>Código SAP</th>
+							<th>Equipo alternativo</th>
+							<th>SAP equipo alternativo</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>1 a 25 Mbps</td>
+							<td>CISCO881-K9</td>
+							<td>83565</td>
+							<td>C1111-4P</td>
+							<td>81214</td>
+						</tr>
+						<tr>
+							<td>26 a 400 Mbps</td>
+							<td>C1111-4P</td>
+							<td>81214</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+						<tr>
+							<td>401 a 500 Mbps</td>
+							<td>ISR4451-K9 + Lic Perf</td>
+							<td>72400</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="equipment-section">
+				<h4>Internet Dedicado</h4>
+				<table>
+					<thead>
+						<tr>
+							<th>Rango de velocidad de enlace</th>
+							<th>Modelo router</th>
+							<th>Código SAP</th>
+							<th>Equipo alternativo</th>
+							<th>SAP equipo alternativo</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>1 a 25 Mbps</td>
+							<td>CISCO881-K9</td>
+							<td>83565</td>
+							<td>C1111-4P</td>
+							<td>81214</td>
+						</tr>
+						<tr>
+							<td>26 a 500 Mbps</td>
+							<td>C1111-4P</td>
+							<td>81214</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+						<tr>
+							<td>501 a 800 Mbps</td>
+							<td>ISR1111-8P</td>
+							<td>81215</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+						<tr>
+							<td>801 a 1000 Mbps</td>
+							<td>ISR4451-K9 + Lic Perf</td>
+							<td>72400</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="equipment-section">
+				<h4>ACCE MPLS</h4>
+				<table>
+					<thead>
+						<tr>
+							<th>Rango de velocidad de enlace</th>
+							<th>Modelo router</th>
+							<th>Código SAP</th>
+							<th>Equipo alternativo</th>
+							<th>SAP equipo alternativo</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>1 a 25 Mbps</td>
+							<td>CISCO881-K9</td>
+							<td>83565</td>
+							<td>C1111-4P</td>
+							<td>81214</td>
+						</tr>
+						<tr>
+							<td>26 a 400 Mbps</td>
+							<td>C1111-4P</td>
+							<td>81214</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+						<tr>
+							<td>401 a 700 Mbps</td>
+							<td>ISR1111-8P</td>
+							<td>81215</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+						<tr>
+							<td>701 a 1000 Mbps</td>
+							<td>ISR4451-K9 + Lic Perf</td>
+							<td>72400</td>
+							<td>AR651C</td>
+							<td>84132</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="equipment-section">
+				<h4>Dedicado Full Conectado (Respaldo 4G)</h4>
+				<table>
+					<thead>
+						<tr>
+							<th>Rango de velocidad de enlace</th>
+							<th>Modelo router</th>
+							<th>Código SAP</th>
+							<th>Equipo alternativo</th>
+							<th>SAP equipo alternativo</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>26 a 250 Mbps</td>
+							<td>C1111-4P LTELA</td>
+							<td>85752</td>
+							<td>AR651</td>
+							<td>85784</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal-backdrop" id="commandModal">
+		<div class="modal">
+			<header>
+				<h3>Comandería Kawesqar</h3>
+				<button type="button" id="closeCommandCenter">Cerrar</button>
+			</header>
+			<div class="command-grid">
+				<div class="command-column">
+					<h4>Cisco</h4>
+					<div class="command-group">
+						<h5>Cisco I Crear</h5>
+						<ul>
+							<li>Crear política hijo voz video datag BE equipo</li>
+							<li>Crear política hijo voz video datag BE sin VOIP</li>
+							<li>Crear política padre equipo ASR9K</li>
+						    <li>Crear política inte-dedi equipo</li>
+						    </ul>
+					</div>
+					<div class="command-group">
+						<h5>Cisco II Quitar política</h5>
+						<ul>
+							<li>Quitar política subinterfaz bundle</li>
+						</ul>
+					</div>
+					<div class="command-group">
+						<h5>Cisco II Aplicar política</h5>
+						<ul>
+							<li>Aplicar política out subinterfaz bundle</li>
+						</ul>
+					</div>
+					<div class="command-group">
+						<h5>Cisco II Eliminar política</h5>
+						<ul>
+							<li>Eliminar política equipo</li>
+						</ul>
+					</div>
+				</div>
+				<div class="command-column">
+					<h4>Huawei</h4>
+					<div class="command-group">
+						<h5>Huawei I Crear</h5>
+						<ul>
+							<li>Crear flow-queue equipo</li>
+							<li>Crear qos-profile queue-profile equipo</li>
+							<li>Crear flow-queue intededi equipo</li>
+							<li>Crear flow-queue genérico equipo</li>
+						</ul>
+					</div>
+					<div class="command-group">
+						<h5>Huawei I Quitar política</h5>
+						<ul>
+							<li>Eliminar user-queue subinterfaz</li>
+							<li>Eliminar qos-profile subinterfaz</li>
+							<li>Eliminar política out subinterfaz láser</li>
+						</ul>
+					</div>
+					<div class="command-group">
+						<h5>Huawei II Aplicar política</h5>
+						<ul>
+							<li>Aplicar user-queue subinterfaz</li>
+							<li>Aplicar flow-queue subinterfaz ETH-TRUNK</li>
+							<li>Aplicar flow-queue subinterfaz</li>
+							<li>Aplicar política out subinterfaz láser</li>
+							<li>Aplicar qos-profile subinterfaz</li>
+							<li>Aplicar user-queue subinterfaz láser</li>
+						</ul>
+					</div>
+					<div class="command-group">
+						<h5>Huawei II Eliminar política</h5>
+						<ul>
+							<li>Eliminar qos-profile queue-profile equipo</li>
+							<li>Eliminar flow-queue equipo</li>
+							<li>Eliminar qos-profile equipo</li>
+						</ul>
+					</div>
+				</div>
+				<div class="command-column">
+					<h4>AR1-NAC</h4>
+					<div class="command-group">
+						<h5>Operaciones</h5>
+						<ul>
+							<li>Crear política NAC-INTER equipo</li>
+							<li>Modificar política subinterfaz</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+		<script>
+			document.addEventListener('DOMContentLoaded', function () {
+				const tabButtons = Array.from(document.querySelectorAll('.tab-button'));
+				const tabSections = Array.from(document.querySelectorAll('.tab-content'));
+
+				tabButtons.forEach(function (button) {
+					button.addEventListener('click', function () {
+						if (button.classList.contains('active')) {
+							return;
+						}
+
+						tabButtons.forEach(function (btn) {
+							btn.classList.remove('active');
+						});
+
+						tabSections.forEach(function (section) {
+							section.classList.remove('active');
+						});
+
+						button.classList.add('active');
+						const targetId = button.dataset.target;
+						if (!targetId) {
+							return;
+						}
+						const targetSection = document.getElementById(targetId);
+						if (targetSection) {
+							targetSection.classList.add('active');
+						}
+					});
+				});
+
+				const productSelect = document.getElementById('onnetTech');
+				const groupSelect = document.getElementById('onnetGroup');
+				const searchInput = document.getElementById('onnetSearch');
+				const summaryNode = document.getElementById('onnetSummary');
+				const tableBody = document.getElementById('onnetTableBody');
+				const resetBtn = document.getElementById('onnetReset');
+
+				if (productSelect && groupSelect && searchInput && summaryNode && tableBody && resetBtn) {
+					const PRODUCT_GROUP_MAP = {
+						"ACCE MPLS": ["GenericA"],
+						"INTE DEDI": ["GenericA", "GenericD"],
+						"INTE IFP": ["GenericD"],
+						"INTE SEC": ["GenericD"],
+						"INTE SECD": ["GenericA", "GenericD"],
+						"TKIP": ["GenericC"],
+						"TKIN": ["GenericC+D"],
+						"TKDT": ["GenericA+C"],
+						"TKDTIN": ["GenericA+C+D"]
+					};
+
+					const ALL_GROUPS = [
+						"GenericA",
+						"GenericC",
+						"GenericD",
+						"GenericA+C",
+						"GenericC+D",
+						"GenericA+C+D"
+					];
+
+					const ONNET_DATA = {
+						"ACCE MPLS": [
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.1M_VPN", lineProfile: "01/01", srvProfile: "SSAA_GenericA.1M", technology: "GPON", speedPlan: "01/01", downLink: "1", upLink: "1", fixedBW: "0", guaranteedBW: "1" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.5M_VPN", lineProfile: "05/05", srvProfile: "SSAA_GenericA.5M", technology: "GPON", speedPlan: "05/05", downLink: "5", upLink: "5", fixedBW: "0", guaranteedBW: "5" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.10M_VPN", lineProfile: "10/10", srvProfile: "SSAA_GenericA.10M", technology: "GPON", speedPlan: "10/10", downLink: "10", upLink: "10", fixedBW: "0", guaranteedBW: "10" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.15M_VPN", lineProfile: "15/15", srvProfile: "SSAA_GenericA.15M", technology: "GPON", speedPlan: "15/15", downLink: "15", upLink: "15", fixedBW: "0", guaranteedBW: "15" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.20M_VPN", lineProfile: "20/20", srvProfile: "SSAA_GenericA.20M", technology: "GPON", speedPlan: "20/20", downLink: "20", upLink: "20", fixedBW: "0", guaranteedBW: "20" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.30M_VPN", lineProfile: "30/30", srvProfile: "SSAA_GenericA.30M", technology: "GPON", speedPlan: "30/30", downLink: "30", upLink: "30", fixedBW: "0", guaranteedBW: "30" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.40M_VPN", lineProfile: "40/40", srvProfile: "SSAA_GenericA.40M", technology: "GPON", speedPlan: "40/40", downLink: "40", upLink: "40", fixedBW: "0", guaranteedBW: "40" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.50M_VPN", lineProfile: "50/50", srvProfile: "SSAA_GenericA.50M", technology: "GPON", speedPlan: "50/50", downLink: "50", upLink: "50", fixedBW: "0", guaranteedBW: "50" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.60M_VPN", lineProfile: "60/60", srvProfile: "SSAA_GenericA.60M", technology: "GPON", speedPlan: "60/60", downLink: "60", upLink: "60", fixedBW: "0", guaranteedBW: "60" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.70M_VPN", lineProfile: "70/70", srvProfile: "SSAA_GenericA.70M", technology: "GPON", speedPlan: "70/70", downLink: "70", upLink: "70", fixedBW: "0", guaranteedBW: "70" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.80M_VPN", lineProfile: "80/80", srvProfile: "SSAA_GenericA.80M", technology: "GPON", speedPlan: "80/80", downLink: "80", upLink: "80", fixedBW: "0", guaranteedBW: "80" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.90M_VPN", lineProfile: "90/90", srvProfile: "SSAA_GenericA.90M", technology: "GPON", speedPlan: "90/90", downLink: "90", upLink: "90", fixedBW: "0", guaranteedBW: "90" },
+							{ product: "ACCE MPLS", group: "GenericA", profile: "GenericA.100M_VPN", lineProfile: "100/100", srvProfile: "SSAA_GenericA.100M", technology: "GPON", speedPlan: "100/100", downLink: "100", upLink: "100", fixedBW: "0", guaranteedBW: "100" }
+						],
+						"TKIP": [
+							{ product: "TKIP", group: "GenericC", profile: "GenericC.320K", lineProfile: "0,32/0,32", srvProfile: "SSAA_GenericC.320K", technology: "GPON", speedPlan: "0,32/0,32", downLink: "0,32", upLink: "0,32", fixedBW: "0,32", guaranteedBW: "0" },
+							{ product: "TKIP", group: "GenericC", profile: "GenericC.640K", lineProfile: "0,64/0,64", srvProfile: "SSAA_GenericC.640K", technology: "GPON", speedPlan: "0,64/0,64", downLink: "0,64", upLink: "0,64", fixedBW: "0,64", guaranteedBW: "0" },
+							{ product: "TKIP", group: "GenericC", profile: "GenericC.1280K", lineProfile: "1,22/1,22", srvProfile: "SSAA_GenericC.1280K", technology: "GPON", speedPlan: "1,22/1,22", downLink: "1,22", upLink: "1,22", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIP", group: "GenericC", profile: "GenericC.5824K", lineProfile: "5,82/5,82", srvProfile: "SSAA_GenericC.5824K", technology: "GPON", speedPlan: "5,82/5,82", downLink: "5,82", upLink: "5,82", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIP", group: "GenericC", profile: "GenericC.13952K", lineProfile: "13,9/13,9", srvProfile: "SSAA_GenericC.13952K", technology: "GPON", speedPlan: "13,9/13,9", downLink: "13,9", upLink: "13,9", fixedBW: "13,90", guaranteedBW: "0" }
+						],
+						"TKIN": [
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.102M", lineProfile: "1,22/1,22 + 100/100", srvProfile: "SSAA_GenericC+D.102M", technology: "GPON", speedPlan: "1,22/1,22 + 100/100", downLink: "102", upLink: "102", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.402M", lineProfile: "1,22/1,22 + 400/400", srvProfile: "SSAA_GenericC+D.402M", technology: "GPON", speedPlan: "1,22/1,22 + 400/400", downLink: "402", upLink: "402", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.502M", lineProfile: "1,22/1,22 + 500/500", srvProfile: "SSAA_GenericC+D.502M", technology: "GPON", speedPlan: "1,22/1,22 + 500/500", downLink: "502", upLink: "502", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.602M", lineProfile: "1,22/1,22 + 600/600", srvProfile: "SSAA_GenericC+D.602M", technology: "GPON", speedPlan: "1,22/1,22 + 600/600", downLink: "602", upLink: "602", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.702M", lineProfile: "1,22/1,22 + 700/700", srvProfile: "SSAA_GenericC+D.702M", technology: "GPON", speedPlan: "1,22/1,22 + 700/700", downLink: "702", upLink: "702", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.802M", lineProfile: "1,22/1,22 + 800/800", srvProfile: "SSAA_GenericC+D.802M", technology: "GPON", speedPlan: "1,22/1,22 + 800/800", downLink: "802", upLink: "802", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.1002M", lineProfile: "1,22/1,22 + 1000/1000", srvProfile: "SSAA_GenericC+D.1002M", technology: "GPON", speedPlan: "1,22/1,22 + 1000/1000", downLink: "1002", upLink: "1002", fixedBW: "1,22", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.106M", lineProfile: "5,82/5,82 + 100/100", srvProfile: "SSAA_GenericC+D.106M", technology: "GPON", speedPlan: "5,82/5,82 + 100/100", downLink: "106", upLink: "106", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.406M", lineProfile: "5,82/5,82 + 400/400", srvProfile: "SSAA_GenericC+D.406M", technology: "GPON", speedPlan: "5,82/5,82 + 400/400", downLink: "406", upLink: "406", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.506M", lineProfile: "5,82/5,82 + 500/500", srvProfile: "SSAA_GenericC+D.506M", technology: "GPON", speedPlan: "5,82/5,82 + 500/500", downLink: "506", upLink: "506", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.606M", lineProfile: "5,82/5,82 + 600/600", srvProfile: "SSAA_GenericC+D.606M", technology: "GPON", speedPlan: "5,82/5,82 + 600/600", downLink: "606", upLink: "606", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.706M", lineProfile: "5,82/5,82 + 700/700", srvProfile: "SSAA_GenericC+D.706M", technology: "GPON", speedPlan: "5,82/5,82 + 700/700", downLink: "706", upLink: "706", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.806M", lineProfile: "5,82/5,82 + 800/800", srvProfile: "SSAA_GenericC+D.806M", technology: "GPON", speedPlan: "5,82/5,82 + 800/800", downLink: "806", upLink: "806", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.1006M", lineProfile: "5,82/5,82 + 1000/1000", srvProfile: "SSAA_GenericC+D.1006M", technology: "GPON", speedPlan: "5,82/5,82 + 1000/1000", downLink: "1006", upLink: "1006", fixedBW: "5,82", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.114M", lineProfile: "13,9/13,9 + 100/100", srvProfile: "SSAA_GenericC+D.114M", technology: "GPON", speedPlan: "13,9/13,9 + 100/100", downLink: "114", upLink: "114", fixedBW: "13,90", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.414M", lineProfile: "13,9/13,9 + 400/400", srvProfile: "SSAA_GenericC+D.414M", technology: "GPON", speedPlan: "13,9/13,9 + 400/400", downLink: "414", upLink: "414", fixedBW: "13,90", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.514M", lineProfile: "13,9/13,9 + 500/500", srvProfile: "SSAA_GenericC+D.514M", technology: "GPON", speedPlan: "13,9/13,9 + 500/500", downLink: "514", upLink: "514", fixedBW: "13,90", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.614M", lineProfile: "13,9/13,9 + 600/600", srvProfile: "SSAA_GenericC+D.614M", technology: "GPON", speedPlan: "13,9/13,9 + 600/600", downLink: "614", upLink: "614", fixedBW: "13,90", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.714M", lineProfile: "13,9/13,9 + 700/700", srvProfile: "SSAA_GenericC+D.714M", technology: "GPON", speedPlan: "13,9/13,9 + 700/700", downLink: "714", upLink: "714", fixedBW: "13,90", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.814M", lineProfile: "13,9/13,9 + 800/800", srvProfile: "SSAA_GenericC+D.814M", technology: "GPON", speedPlan: "13,9/13,9 + 800/800", downLink: "814", upLink: "814", fixedBW: "13,90", guaranteedBW: "0" },
+							{ product: "TKIN", group: "GenericC+D", profile: "GenericC+D.1014M", lineProfile: "13,9/13,9 + 1000/1000", srvProfile: "SSAA_GenericC+D.1014M", technology: "GPON", speedPlan: "13,9/13,9 + 1000/1000", downLink: "1014", upLink: "1014", fixedBW: "13,90", guaranteedBW: "0" }
+						],
+						"TKDT": [
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.12M", lineProfile: "1,22/1,22 + 10/10", srvProfile: "SSAA_GenericA+C.12M", technology: "GPON", speedPlan: "1,22/1,22 + 10/10", downLink: "12", upLink: "12", fixedBW: "1,22", guaranteedBW: "10" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.22M", lineProfile: "1,22/1,22 + 20/20", srvProfile: "SSAA_GenericA+C.22M", technology: "GPON", speedPlan: "1,22/1,22 + 20/20", downLink: "22", upLink: "22", fixedBW: "1,22", guaranteedBW: "20" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.42M", lineProfile: "1,22/1,22 + 40/40", srvProfile: "SSAA_GenericA+C.42M", technology: "GPON", speedPlan: "1,22/1,22 + 40/40", downLink: "42", upLink: "22", fixedBW: "1,22", guaranteedBW: "40" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.82M", lineProfile: "1,22/1,22 + 80/80", srvProfile: "SSAA_GenericA+C.82M", technology: "GPON", speedPlan: "1,22/1,22 + 80/80", downLink: "82", upLink: "82", fixedBW: "1,22", guaranteedBW: "80" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.16M", lineProfile: "5,82/5,82 + 10/10", srvProfile: "SSAA_GenericA+C.16M", technology: "GPON", speedPlan: "5,82/5,82 + 10/10", downLink: "16", upLink: "16", fixedBW: "5,82", guaranteedBW: "10" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.26M", lineProfile: "5,82/5,82 + 20/20", srvProfile: "SSAA_GenericA+C.26M", technology: "GPON", speedPlan: "5,82/5,82 + 20/20", downLink: "26", upLink: "26", fixedBW: "5,82", guaranteedBW: "20" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.46M", lineProfile: "5,82/5,82 + 40/40", srvProfile: "SSAA_GenericA+C.46M", technology: "GPON", speedPlan: "5,82/5,82 + 40/40", downLink: "46", upLink: "46", fixedBW: "5,82", guaranteedBW: "40" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.86M", lineProfile: "5,82/5,82 + 80/80", srvProfile: "SSAA_GenericA+C.86M", technology: "GPON", speedPlan: "5,82/5,82 + 80/80", downLink: "86", upLink: "86", fixedBW: "5,82", guaranteedBW: "80" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.24M", lineProfile: "13,9/13,9 + 10/10", srvProfile: "SSAA_GenericA+C.24M", technology: "GPON", speedPlan: "13,9/13,9 + 10/10", downLink: "24", upLink: "24", fixedBW: "13,90", guaranteedBW: "10" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.34M", lineProfile: "13,9/13,9 + 20/20", srvProfile: "SSAA_GenericA+C.34M", technology: "GPON", speedPlan: "13,9/13,9 + 20/20", downLink: "34", upLink: "34", fixedBW: "13,90", guaranteedBW: "20" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.54M", lineProfile: "13,9/13,9 + 40/40", srvProfile: "SSAA_GenericA+C.54M", technology: "GPON", speedPlan: "13,9/13,9 + 40/40", downLink: "54", upLink: "54", fixedBW: "13,90", guaranteedBW: "40" },
+							{ product: "TKDT", group: "GenericA+C", profile: "GenericA+C.94M", lineProfile: "13,9/13,9 + 80/80", srvProfile: "SSAA_GenericA+C.94M", technology: "GPON", speedPlan: "13,9/13,9 + 80/80", downLink: "94", upLink: "94", fixedBW: "13,90", guaranteedBW: "80" }
+						],
+						"TKDTIN": [
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.142M", lineProfile: "1,22/1,22 + 40/40 + 100/100", srvProfile: "SSAA_GenericA+C+D.142M", technology: "GPON", speedPlan: "1,22/1,22 + 40/40 + 100/100", downLink: "142", upLink: "142", fixedBW: "1,22", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.442M", lineProfile: "1,22/1,22 + 40/40 + 400/400", srvProfile: "SSAA_GenericA+C+D.442M", technology: "GPON", speedPlan: "1,22/1,22 + 40/40 + 400/400", downLink: "442", upLink: "442", fixedBW: "1,22", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.542M", lineProfile: "1,22/1,22 + 40/40 + 500/500", srvProfile: "SSAA_GenericA+C+D.542M", technology: "GPON", speedPlan: "1,22/1,22 + 40/40 + 500/500", downLink: "542", upLink: "542", fixedBW: "1,22", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.642M", lineProfile: "1,22/1,22 + 40/40 + 600/600", srvProfile: "SSAA_GenericA+C+D.642M", technology: "GPON", speedPlan: "1,22/1,22 + 40/40 + 600/600", downLink: "642", upLink: "642", fixedBW: "1,22", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.742M", lineProfile: "1,22/1,22 + 40/40 + 700/700", srvProfile: "SSAA_GenericA+C+D.742M", technology: "GPON", speedPlan: "1,22/1,22 + 40/40 + 700/700", downLink: "742", upLink: "742", fixedBW: "1,22", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.842M", lineProfile: "1,22/1,22 + 40/40 + 800/800", srvProfile: "SSAA_GenericA+C+D.842M", technology: "GPON", speedPlan: "1,22/1,22 + 40/40 + 800/800", downLink: "842", upLink: "842", fixedBW: "1,22", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.146M", lineProfile: "5,82/5,82 + 40/40 + 100/100", srvProfile: "SSAA_GenericA+C+D.146M", technology: "GPON", speedPlan: "5,82/5,82 + 40/40 + 100/100", downLink: "146", upLink: "146", fixedBW: "5,82", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.446M", lineProfile: "5,82/5,82 + 40/40 + 400/400", srvProfile: "SSAA_GenericA+C+D.446M", technology: "GPON", speedPlan: "5,82/5,82 + 40/40 + 400/400", downLink: "446", upLink: "446", fixedBW: "5,82", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.546M", lineProfile: "5,82/5,82 + 40/40 + 500/500", srvProfile: "SSAA_GenericA+C+D.546M", technology: "GPON", speedPlan: "5,82/5,82 + 40/40 + 500/500", downLink: "546", upLink: "546", fixedBW: "5,82", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.646M", lineProfile: "5,82/5,82 + 40/40 + 600/600", srvProfile: "SSAA_GenericA+C+D.646M", technology: "GPON", speedPlan: "5,82/5,82 + 40/40 + 600/600", downLink: "646", upLink: "646", fixedBW: "5,82", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.746M", lineProfile: "5,82/5,82 + 40/40 + 700/700", srvProfile: "SSAA_GenericA+C+D.746M", technology: "GPON", speedPlan: "5,82/5,82 + 40/40 + 700/700", downLink: "746", upLink: "746", fixedBW: "5,82", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.846M", lineProfile: "5,82/5,82 + 40/40 + 800/800", srvProfile: "SSAA_GenericA+C+D.846M", technology: "GPON", speedPlan: "5,82/5,82 + 40/40 + 800/800", downLink: "846", upLink: "846", fixedBW: "5,82", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.154M", lineProfile: "13,9/13,9 + 40/40 + 100/100", srvProfile: "SSAA_GenericA+C+D.154M", technology: "GPON", speedPlan: "13,9/13,9 + 40/40 + 100/100", downLink: "154", upLink: "154", fixedBW: "13,90", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.454M", lineProfile: "13,9/13,9 + 40/40 + 400/400", srvProfile: "SSAA_GenericA+C+D.454M", technology: "GPON", speedPlan: "13,9/13,9 + 40/40 + 400/400", downLink: "454", upLink: "454", fixedBW: "13,90", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.554M", lineProfile: "13,9/13,9 + 40/40 + 500/500", srvProfile: "SSAA_GenericA+C+D.554M", technology: "GPON", speedPlan: "13,9/13,9 + 40/40 + 500/500", downLink: "554", upLink: "554", fixedBW: "13,90", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.654M", lineProfile: "13,9/13,9 + 40/40 + 600/600", srvProfile: "SSAA_GenericA+C+D.654M", technology: "GPON", speedPlan: "13,9/13,9 + 40/40 + 600/600", downLink: "654", upLink: "654", fixedBW: "13,90", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.754M", lineProfile: "13,9/13,9 + 40/40 + 700/700", srvProfile: "SSAA_GenericA+C+D.754M", technology: "GPON", speedPlan: "13,9/13,9 + 40/40 + 700/700", downLink: "754", upLink: "754", fixedBW: "13,90", guaranteedBW: "40" },
+							{ product: "TKDTIN", group: "GenericA+C+D", profile: "GenericA+C+D.854M", lineProfile: "13,9/13,9 + 40/40 + 800/800", srvProfile: "SSAA_GenericA+C+D.854M", technology: "GPON", speedPlan: "13,9/13,9 + 40/40 + 800/800", downLink: "854", upLink: "854", fixedBW: "13,90", guaranteedBW: "40" }
+						],
+						"INTE DEDI": [
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.1M_ID", lineProfile: "01/01", srvProfile: "SSAA_GenericA.1M", technology: "GPON", speedPlan: "01/01", downLink: "1", upLink: "1", fixedBW: "0", guaranteedBW: "1" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.5M_ID", lineProfile: "05/05", srvProfile: "SSAA_GenericA.5M", technology: "GPON", speedPlan: "05/05", downLink: "5", upLink: "5", fixedBW: "0", guaranteedBW: "5" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.10M_ID", lineProfile: "10/10", srvProfile: "SSAA_GenericA.10M", technology: "GPON", speedPlan: "10/10", downLink: "10", upLink: "10", fixedBW: "0", guaranteedBW: "10" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.15M_ID", lineProfile: "15/15", srvProfile: "SSAA_GenericA.15M", technology: "GPON", speedPlan: "15/15", downLink: "15", upLink: "15", fixedBW: "0", guaranteedBW: "15" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.20M_ID", lineProfile: "20/20", srvProfile: "SSAA_GenericA.20M", technology: "GPON", speedPlan: "20/20", downLink: "20", upLink: "20", fixedBW: "0", guaranteedBW: "20" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.30M_ID", lineProfile: "30/30", srvProfile: "SSAA_GenericA.30M", technology: "GPON", speedPlan: "30/30", downLink: "30", upLink: "30", fixedBW: "0", guaranteedBW: "30" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.40M_ID", lineProfile: "40/40", srvProfile: "SSAA_GenericA.40M", technology: "GPON", speedPlan: "40/40", downLink: "40", upLink: "40", fixedBW: "0", guaranteedBW: "40" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.50M_ID", lineProfile: "50/50", srvProfile: "SSAA_GenericA.50M", technology: "GPON", speedPlan: "50/50", downLink: "50", upLink: "50", fixedBW: "0", guaranteedBW: "50" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.60M_ID", lineProfile: "60/60", srvProfile: "SSAA_GenericA.60M", technology: "GPON", speedPlan: "60/60", downLink: "60", upLink: "60", fixedBW: "0", guaranteedBW: "60" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.70M_ID", lineProfile: "70/70", srvProfile: "SSAA_GenericA.70M", technology: "GPON", speedPlan: "70/70", downLink: "70", upLink: "70", fixedBW: "0", guaranteedBW: "70" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.80M_ID", lineProfile: "80/80", srvProfile: "SSAA_GenericA.80M", technology: "GPON", speedPlan: "80/80", downLink: "80", upLink: "80", fixedBW: "0", guaranteedBW: "80" },
+							{ product: "INTE DEDI", group: "GenericA", profile: "GenericA.90M_ID", lineProfile: "90/90", srvProfile: "SSAA_GenericA.90M", technology: "GPON", speedPlan: "90/90", downLink: "90", upLink: "90", fixedBW: "0", guaranteedBW: "90" },
+							{ product: "INTE DEDI", group: "GenericD", profile: "GenericD.100M", lineProfile: "100/100", srvProfile: "SSAA_GenericD.100M", technology: "GPON", speedPlan: "100/100", downLink: "100", upLink: "100", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE DEDI", group: "GenericD", profile: "GenericD.400M", lineProfile: "400/400", srvProfile: "SSAA_GenericD.400M", technology: "GPON", speedPlan: "400/400", downLink: "400", upLink: "400", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE DEDI", group: "GenericD", profile: "GenericD.500M", lineProfile: "500/500", srvProfile: "SSAA_GenericD.500M", technology: "GPON", speedPlan: "500/500", downLink: "500", upLink: "500", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE DEDI", group: "GenericD", profile: "GenericD.600M", lineProfile: "600/600", srvProfile: "SSAA_GenericD.600M", technology: "GPON", speedPlan: "600/600", downLink: "600", upLink: "600", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE DEDI", group: "GenericD", profile: "GenericD.700M", lineProfile: "700/700", srvProfile: "SSAA_GenericD.700M", technology: "GPON", speedPlan: "700/700", downLink: "700", upLink: "700", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE DEDI", group: "GenericD", profile: "GenericD.800M", lineProfile: "800/800", srvProfile: "SSAA_GenericD.800M", technology: "GPON", speedPlan: "800/800", downLink: "800", upLink: "800", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE DEDI", group: "GenericD", profile: "GenericD.1000M", lineProfile: "1000/1000", srvProfile: "SSAA_GenericD.1000M", technology: "GPON", speedPlan: "1000/1000", downLink: "1000", upLink: "1000", fixedBW: "0", guaranteedBW: "0" }
+						],
+						"INTE IFP": [
+							{ product: "INTE IFP", group: "GenericD", profile: "GenericD.100M", lineProfile: "100/100", srvProfile: "SSAA_GenericD.100M", technology: "GPON", speedPlan: "100/100", downLink: "100", upLink: "100", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE IFP", group: "GenericD", profile: "GenericD.400M", lineProfile: "400/400", srvProfile: "SSAA_GenericD.400M", technology: "GPON", speedPlan: "400/400", downLink: "400", upLink: "400", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE IFP", group: "GenericD", profile: "GenericD.500M", lineProfile: "500/500", srvProfile: "SSAA_GenericD.500M", technology: "GPON", speedPlan: "500/500", downLink: "500", upLink: "500", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE IFP", group: "GenericD", profile: "GenericD.600M", lineProfile: "600/600", srvProfile: "SSAA_GenericD.600M", technology: "GPON", speedPlan: "600/600", downLink: "600", upLink: "600", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE IFP", group: "GenericD", profile: "GenericD.700M", lineProfile: "700/700", srvProfile: "SSAA_GenericD.700M", technology: "GPON", speedPlan: "700/700", downLink: "700", upLink: "700", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE IFP", group: "GenericD", profile: "GenericD.800M", lineProfile: "800/800", srvProfile: "SSAA_GenericD.800M", technology: "GPON", speedPlan: "800/800", downLink: "800", upLink: "800", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE IFP", group: "GenericD", profile: "GenericD.1000M", lineProfile: "1000/1000", srvProfile: "SSAA_GenericD.1000M", technology: "GPON", speedPlan: "1000/1000", downLink: "1000", upLink: "1000", fixedBW: "0", guaranteedBW: "0" }
+						],
+						"INTE SEC": [
+							{ product: "INTE SEC", group: "GenericD", profile: "GenericD.100M", lineProfile: "100/100", srvProfile: "SSAA_GenericD.100M", technology: "GPON", speedPlan: "100/100", downLink: "100", upLink: "100", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SEC", group: "GenericD", profile: "GenericD.400M", lineProfile: "400/400", srvProfile: "SSAA_GenericD.400M", technology: "GPON", speedPlan: "400/400", downLink: "400", upLink: "400", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SEC", group: "GenericD", profile: "GenericD.500M", lineProfile: "500/500", srvProfile: "SSAA_GenericD.500M", technology: "GPON", speedPlan: "500/500", downLink: "500", upLink: "500", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SEC", group: "GenericD", profile: "GenericD.600M", lineProfile: "600/600", srvProfile: "SSAA_GenericD.600M", technology: "GPON", speedPlan: "600/600", downLink: "600", upLink: "600", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SEC", group: "GenericD", profile: "GenericD.700M", lineProfile: "700/700", srvProfile: "SSAA_GenericD.700M", technology: "GPON", speedPlan: "700/700", downLink: "700", upLink: "700", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SEC", group: "GenericD", profile: "GenericD.800M", lineProfile: "800/800", srvProfile: "SSAA_GenericD.800M", technology: "GPON", speedPlan: "800/800", downLink: "800", upLink: "800", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SEC", group: "GenericD", profile: "GenericD.1000M", lineProfile: "1000/1000", srvProfile: "SSAA_GenericD.1000M", technology: "GPON", speedPlan: "1000/1000", downLink: "1000", upLink: "1000", fixedBW: "0", guaranteedBW: "0" }
+						],
+						"INTE SECD": [
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.1M_ID", lineProfile: "01/01", srvProfile: "SSAA_GenericA.1M", technology: "GPON", speedPlan: "01/01", downLink: "1", upLink: "1", fixedBW: "0", guaranteedBW: "1" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.5M_ID", lineProfile: "05/05", srvProfile: "SSAA_GenericA.5M", technology: "GPON", speedPlan: "05/05", downLink: "5", upLink: "5", fixedBW: "0", guaranteedBW: "5" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.10M_ID", lineProfile: "10/10", srvProfile: "SSAA_GenericA.10M", technology: "GPON", speedPlan: "10/10", downLink: "10", upLink: "10", fixedBW: "0", guaranteedBW: "10" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.15M_ID", lineProfile: "15/15", srvProfile: "SSAA_GenericA.15M", technology: "GPON", speedPlan: "15/15", downLink: "15", upLink: "15", fixedBW: "0", guaranteedBW: "15" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.20M_ID", lineProfile: "20/20", srvProfile: "SSAA_GenericA.20M", technology: "GPON", speedPlan: "20/20", downLink: "20", upLink: "20", fixedBW: "0", guaranteedBW: "20" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.30M_ID", lineProfile: "30/30", srvProfile: "SSAA_GenericA.30M", technology: "GPON", speedPlan: "30/30", downLink: "30", upLink: "30", fixedBW: "0", guaranteedBW: "30" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.40M_ID", lineProfile: "40/40", srvProfile: "SSAA_GenericA.40M", technology: "GPON", speedPlan: "40/40", downLink: "40", upLink: "40", fixedBW: "0", guaranteedBW: "40" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.50M_ID", lineProfile: "50/50", srvProfile: "SSAA_GenericA.50M", technology: "GPON", speedPlan: "50/50", downLink: "50", upLink: "50", fixedBW: "0", guaranteedBW: "50" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.60M_ID", lineProfile: "60/60", srvProfile: "SSAA_GenericA.60M", technology: "GPON", speedPlan: "60/60", downLink: "60", upLink: "60", fixedBW: "0", guaranteedBW: "60" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.70M_ID", lineProfile: "70/70", srvProfile: "SSAA_GenericA.70M", technology: "GPON", speedPlan: "70/70", downLink: "70", upLink: "70", fixedBW: "0", guaranteedBW: "70" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.80M_ID", lineProfile: "80/80", srvProfile: "SSAA_GenericA.80M", technology: "GPON", speedPlan: "80/80", downLink: "80", upLink: "80", fixedBW: "0", guaranteedBW: "80" },
+							{ product: "INTE SECD", group: "GenericA", profile: "GenericA.90M_ID", lineProfile: "90/90", srvProfile: "SSAA_GenericA.90M", technology: "GPON", speedPlan: "90/90", downLink: "90", upLink: "90", fixedBW: "0", guaranteedBW: "90" },
+							{ product: "INTE SECD", group: "GenericD", profile: "GenericD.100M", lineProfile: "100/100", srvProfile: "SSAA_GenericD.100M", technology: "GPON", speedPlan: "100/100", downLink: "100", upLink: "100", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SECD", group: "GenericD", profile: "GenericD.400M", lineProfile: "400/400", srvProfile: "SSAA_GenericD.400M", technology: "GPON", speedPlan: "400/400", downLink: "400", upLink: "400", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SECD", group: "GenericD", profile: "GenericD.500M", lineProfile: "500/500", srvProfile: "SSAA_GenericD.500M", technology: "GPON", speedPlan: "500/500", downLink: "500", upLink: "500", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SECD", group: "GenericD", profile: "GenericD.600M", lineProfile: "600/600", srvProfile: "SSAA_GenericD.600M", technology: "GPON", speedPlan: "600/600", downLink: "600", upLink: "600", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SECD", group: "GenericD", profile: "GenericD.700M", lineProfile: "700/700", srvProfile: "SSAA_GenericD.700M", technology: "GPON", speedPlan: "700/700", downLink: "700", upLink: "700", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SECD", group: "GenericD", profile: "GenericD.800M", lineProfile: "800/800", srvProfile: "SSAA_GenericD.800M", technology: "GPON", speedPlan: "800/800", downLink: "800", upLink: "800", fixedBW: "0", guaranteedBW: "0" },
+							{ product: "INTE SECD", group: "GenericD", profile: "GenericD.1000M", lineProfile: "1000/1000", srvProfile: "SSAA_GenericD.1000M", technology: "GPON", speedPlan: "1000/1000", downLink: "1000", upLink: "1000", fixedBW: "0", guaranteedBW: "0" }
+						]
+					};
+
+					const ALL_ROWS = Object.values(ONNET_DATA).reduce(function (acc, rows) {
+						return acc.concat(rows);
+					}, []);
+					const COLUMNS = ["product", "group", "profile", "lineProfile", "srvProfile", "technology", "speedPlan", "downLink", "upLink", "fixedBW", "guaranteedBW"];
+
+					const createOption = function (value, label) {
+						const option = document.createElement('option');
+						option.value = value;
+						option.textContent = label;
+						return option;
+					};
+
+					const resetSelect = function (select, placeholder) {
+						select.innerHTML = '';
+						select.appendChild(createOption('', placeholder));
+					};
+
+					const populateProducts = function () {
+						resetSelect(productSelect, 'Selecciona un producto');
+						Object.keys(PRODUCT_GROUP_MAP).forEach(function (product) {
+							productSelect.appendChild(createOption(product, product));
+						});
+					};
+
+					const populateGroups = function (product) {
+						const groups = product ? PRODUCT_GROUP_MAP[product] || [] : ALL_GROUPS;
+						resetSelect(groupSelect, 'Todos los grupos');
+						groups.forEach(function (group) {
+							groupSelect.appendChild(createOption(group, group));
+						});
+						groupSelect.disabled = groups.length === 0;
+					};
+
+					const applyFilters = function () {
+						const selectedProduct = productSelect.value;
+						const selectedGroup = groupSelect.value;
+						const searchTerm = searchInput.value.trim().toLowerCase();
+
+						const baseRows = selectedProduct ? (ONNET_DATA[selectedProduct] || []) : ALL_ROWS;
+						const filtered = baseRows.filter(function (row) {
+							if (selectedGroup && row.group !== selectedGroup) {
+								return false;
+							}
+
+							if (!searchTerm) {
+								return true;
+							}
+
+							return COLUMNS.some(function (key) {
+								const value = row[key];
+								return value && value.toString().toLowerCase().includes(searchTerm);
+							});
+						});
+
+						tableBody.innerHTML = '';
+						if (filtered.length === 0) {
+							const emptyRow = document.createElement('tr');
+							const emptyCell = document.createElement('td');
+							emptyCell.colSpan = COLUMNS.length;
+							emptyCell.textContent = 'Sin datos.';
+							emptyRow.appendChild(emptyCell);
+							tableBody.appendChild(emptyRow);
+						} else {
+							const fragment = document.createDocumentFragment();
+							filtered.forEach(function (row) {
+								const tr = document.createElement('tr');
+								COLUMNS.forEach(function (column) {
+									const td = document.createElement('td');
+									td.textContent = row[column];
+									tr.appendChild(td);
+								});
+								fragment.appendChild(tr);
+							});
+							tableBody.appendChild(fragment);
+						}
+
+						summaryNode.textContent = filtered.length > 0
+							? 'Mostrando ' + filtered.length + ' perfil(es) comercial(es).' 
+							: 'Sin resultados con los filtros aplicados.';
+					};
+
+					productSelect.addEventListener('change', function () {
+						populateGroups(productSelect.value);
+						groupSelect.value = '';
+						applyFilters();
+					});
+
+					groupSelect.addEventListener('change', applyFilters);
+					searchInput.addEventListener('input', applyFilters);
+
+					resetBtn.addEventListener('click', function () {
+						productSelect.value = '';
+						populateGroups('');
+						groupSelect.value = '';
+						searchInput.value = '';
+						applyFilters();
+					});
+
+					populateProducts();
+					populateGroups('');
+					applyFilters();
+				}
+
+				const peOltPeSelect = document.getElementById('peOltPeSelect');
+				const peOltOltSelect = document.getElementById('peOltOltSelect');
+				const peOltSearchInput = document.getElementById('peOltSearch');
+				const peOltSummary = document.getElementById('peOltSummary');
+				const peOltTableBody = document.getElementById('peOltTableBody');
+				const peOltReset = document.getElementById('peOltReset');
+
+				if (peOltPeSelect && peOltOltSelect && peOltSearchInput && peOltSummary && peOltTableBody && peOltReset) {
+					const PE_OLT_DATA = [
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 208", olt: "RENC_OLT_1" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 208", olt: "RENC_OLT_3" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 208", olt: "RENC_OLT_4" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 207", olt: "CONC_OLT_1" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 207", olt: "CONC_OLT_2" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 207", olt: "CONC_OLT_3" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 206", olt: "INDE_OLT_2" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 206", olt: "INDE_OLT_3" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 206", olt: "INDE_OLT_5" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 206", olt: "INDE_OLT_6" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 206", olt: "INDE_OLT_7" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 206", olt: "INDE_OLT_8" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 206", olt: "INDE_OLT_9" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 205", olt: "LPIN_OLT_1" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 205", olt: "LPIN_OLT_3" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 205", olt: "LPIN_OLT_4" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 204", olt: "RESA_OLT_2" },
+						{ pe: "PE2-INDEPENDENCIA", trunk: "ETH TRUNK 201", olt: "RESA_OLT_1" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "MELI_OLT_1" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "MELI_OLT_2" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "TALA_OLT_2" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "TALA_OLT_4" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "PHUR_OLT_2" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "PHUR_OLT_3" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "PHUR_OLT_4" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "PHUR_OLT_5" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "PHUR_OLT_6" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "IMAI_OLT_1" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 302", olt: "IMAI_OLT_2" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 252", olt: "OLT02-LASERII-HW5600" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 251", olt: "OLT62-LASERII-HW5800T" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 250", olt: "OLT61-LASERII-HW5800" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 202", olt: "ESAL_OLT_1" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 202", olt: "ESAL_OLT_3" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 202", olt: "ESAL_OLT_4" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 200", olt: "YUNG_OLT_1" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 200", olt: "YUNG_OLT_2" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 200", olt: "YUNG_OLT_3" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 200", olt: "YUNG_OLT_4" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 200", olt: "YUNG_OLT_5" },
+						{ pe: "PE9-METRO-CNT", trunk: "ETH TRUNK 200", olt: "YUNG_OLT_6" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 301", olt: "SRLA_OLT_1" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 301", olt: "SRLA_OLT_3" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 301", olt: "PUDA_OLT_1" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 301", olt: "LAMP_OLT_1" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 301", olt: "LCNT_OLT_2" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 301", olt: "LACO_OLT_2" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 301", olt: "LACO_OLT_3" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 210", olt: "LABPLOMO_OLT_1" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 202", olt: "JJPE_OLT_6" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 202", olt: "JJPE_OLT_5" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 202", olt: "JJPE_OLT_4" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 202", olt: "JJPE_OLT_3" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 202", olt: "JJPE_OLT_2" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 202", olt: "JJPE_OLT_1" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 201", olt: "LREJ_OLT_2" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 201", olt: "LREJ_OLT_3" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 201", olt: "LREJ_OLT_4" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 201", olt: "LREJ_OLT_6" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 201", olt: "LREJ_OLT_7" },
+						{ pe: "PE8-METRO-CNT", trunk: "ETH TRUNK 201", olt: "LREJ_OLT_8" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "ETAB_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "LBRI_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "QUIS_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "LLOL_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "SANT_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "SANT_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "ALGR_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 303", olt: "ALGR_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "ECOR_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "ECOR_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "ECOR_OLT_3" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "COLI_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "COLI_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "FONT_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "FONT_OLT_3" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "CHCU_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "CHCU_OLT_3" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "BUIN_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "BUIN_OLT_3" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "BUIN_OLT_4" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 300", olt: "EMON_OLT_1" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 204", olt: "AGUS_OLT_2" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 204", olt: "AGUS_OLT_3" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 204", olt: "AGUS_OLT_4" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 204", olt: "AGUS_OLT_5" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_5" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_7" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_8" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_9" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_10" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_11" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_12" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 201", olt: "SLUC_OLT_13" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_3" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_5" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_7" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_8" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_9" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_10" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_11" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_13" },
+						{ pe: "PE7-METRO-CNT", trunk: "ETH TRUNK 200", olt: "PRIN_OLT_14" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 207", olt: "OLT5-2-LABONNETCNT OLT-7302" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 206", olt: "OLT5-1-LABONNETCNT OLT-7360" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 205", olt: "OLT2-2-LABONNETCNT OLT-5600" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 204", olt: "OLT2-1-LABONNETCNT OLT-5800" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 203", olt: "OLT1-1-LABONNETCNT OLT-5800" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 202", olt: "OLT2-2-LABONNETCNT OLT-5600" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 202", olt: "OLT2-1-LABONNETCNT OLT-5800" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 202", olt: "OLT5-2-LABONNETCNT OLT-7302" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 202", olt: "OLT5-1-LABONNETCNT OLT-7360" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 200", olt: "OLT5-2-LABONNETCNT OLT-7302" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 200", olt: "OLT5-1-LABONNETCNT OLT-7360" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 200", olt: "OLT2-2-LABONNETCNT OLT-5600" },
+						{ pe: "PE6-METRO-CNT", trunk: "ETH TRUNK 200", olt: "OLT2-1-LABONNETCNT OLT-5800" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 251", olt: "OLT62-LASERII-HW5800T" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 250", olt: "OLT61-LASERII-HW5800" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 208", olt: "OLT5-1-LABONNETCNT" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 207", olt: "OLT5-2-LABONNETCNT" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 206", olt: "OLT5-1-LABONNETCNT" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 205", olt: "OLT2-2-LABONNETCNT" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 204", olt: "OLT2-1-LABONNETCNT" },
+						{ pe: "PE5-METRO-CNT", trunk: "BU ETHER 203", olt: "OLT1-1-LABONNETCNT" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 206", olt: "SROS_OLT_1" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 206", olt: "SROS_OLT_2" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 206", olt: "SROS_OLT_3" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 203", olt: "SBER_OLT_2" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 203", olt: "SBER_OLT_3" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 203", olt: "SBER_OLT_4" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 203", olt: "SBER_OLT_5" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 202", olt: "DEPA_OLT_2" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 202", olt: "DEPA_OLT_3" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 202", olt: "DEPA_OLT_7" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 202", olt: "DEPA_OLT_5" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 202", olt: "DEPA_OLT_8" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 202", olt: "DEPA_OLT_9" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 202", olt: "DEPA_OLT_10" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 201", olt: "ENAC_OLT_2" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 201", olt: "ENAC_OLT_3" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 201", olt: "ENAC_OLT_5" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 201", olt: "ENAC_OLT_6" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 201", olt: "ENAC_OLT_7" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_3" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_5" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_6" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_7" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_8" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_9" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_10" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_15" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_16" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_17" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_18" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_19" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_20" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_21" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_22" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_23" },
+						{ pe: "PE3-STAELENA", trunk: "ETH TRUNK 200", olt: "CHIL_OLT_24" },
+						{ pe: "PE4-STAELENA", trunk: "ETH TRUNK 200", olt: "CIST_OLT_1" },
+						{ pe: "PE4-STAELENA", trunk: "ETH TRUNK 200", olt: "CIST_OLT_2" },
+						{ pe: "PE4-STAELENA", trunk: "ETH TRUNK 200", olt: "CIST_OLT_3" },
+						{ pe: "PE4-STAELENA", trunk: "ETH TRUNK 200", olt: "CIST_OLT_4" },
+						{ pe: "PE4-STAELENA", trunk: "ETH TRUNK 200", olt: "CIST_OLT_5" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_7" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_9" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_10" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_11" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_14" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_15" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_16" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_17" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_18" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_19" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_20" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_21" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_22" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_23" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 201", olt: "PVAL_OLT_24" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_9" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_11" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_12" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_13" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_15" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_16" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_17" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_18" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_19" },
+						{ pe: "PE3-DURZUA", trunk: "ETH TRUNK 200", olt: "PROV_OLT_20" },
+						{ pe: "PE6-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "PALT_OLT_1" },
+						{ pe: "PE6-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "PALT_OLT_2" },
+						{ pe: "PE6-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "PALT_OLT_3" },
+						{ pe: "PE6-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "PALT_OLT_4" },
+						{ pe: "PE6-LAFLORIDA", trunk: "ETH TRUNK 200", olt: "GMIS_OLT_2" },
+						{ pe: "PE6-LAFLORIDA", trunk: "ETH TRUNK 200", olt: "GMIS_OLT_4" },
+						{ pe: "PE6-LAFLORIDA", trunk: "ETH TRUNK 200", olt: "GMIS_OLT_5" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "LCAN_OLT_2" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "LCAN_OLT_3" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "LCAN_OLT_4" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "LCAN_OLT_5" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "LCAN_OLT_6" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "EPEN_OLT_2" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "EPEN_OLT_3" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "EPEN_OLT_6" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "CVIE_OLT_2" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 300", olt: "CHEN_OLT_2" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "LFLO_OLT_3" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "LFLO_OLT_5" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "LFLO_OLT_7" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "LFLO_OLT_9" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "LFLO_OLT_10" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "LFLO_OLT_11" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "LFLO_OLT_12" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "SALE_OLT_1" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "SALE_OLT_3" },
+						{ pe: "PE5-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "SALE_OLT_4" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 301", olt: "SINE_OLT_2" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 301", olt: "SRTA_OLT_1" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 301", olt: "SJMA_OLT_1" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "TRIN_OLT_2" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "TRIN_OLT_4" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "TRIN_OLT_5" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "TRIN_OLT_6" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "TRIN_OLT_7" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 202", olt: "TRIN_OLT_8" },
+						{ pe: "PE4-LAFLORIDA", trunk: "ETH TRUNK 201", olt: "MACU_OLT_2" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "MAES_OLT_2" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "MAES_OLT_3" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "MAES_OLT_4" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "MAES_OLT_5" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "TVOT_OLT_2" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "TVOT_OLT_3" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "TVOT_OLT_4" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "TVOT_OLT_5" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "TVOT_OLT_7" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "CHIP_OLT_2" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "CHIP_OLT_3" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "CHIP_OLT_7" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "LORI_OLT_2" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "PAIN_OLT_1" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "LONQ_OLT_1" },
+						{ pe: "PE4-MAIPU", trunk: "ETH TRUNK 300", olt: "PSUR_OLT_1" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 201", olt: "MAIP_OLT_2" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 201", olt: "MAIP_OLT_3" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 201", olt: "MAIP_OLT_4" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 201", olt: "MAIP_OLT_5" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_2" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_3" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_4" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_5" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_6" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_7" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_8" },
+						{ pe: "PE3-MAIPU", trunk: "ETH TRUNK 200", olt: "PAJA_OLT_9" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 201", olt: "SOSS_OLT_1" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 201", olt: "SOSS_OLT_3" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 200", olt: "CHAC_OLT_2" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 200", olt: "CHAC_OLT_3" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 200", olt: "CHAC_OLT_5" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 200", olt: "CHAC_OLT_7" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 200", olt: "CHAC_OLT_9" },
+						{ pe: "PE7-VALPO", trunk: "ETH TRUNK 200", olt: "CHAC_OLT_10" },
+						{ pe: "PE3-RECREO", trunk: "ETH TRUNK 202", olt: "GCAR_OLT_1" },
+						{ pe: "PE3-RECREO", trunk: "ETH TRUNK 202", olt: "GCAR_OLT_2" },
+						{ pe: "PE3-RECREO", trunk: "ETH TRUNK 202", olt: "GCAR_OLT_3" },
+						{ pe: "PE3-RECREO", trunk: "ETH TRUNK 201", olt: "CHOR_OLT_2" },
+						{ pe: "PE3-RECREO", trunk: "ETH TRUNK 201", olt: "CHOR_OLT_3" },
+						{ pe: "PE3-RECREO", trunk: "ETH TRUNK 201", olt: "CHOR_OLT_4" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "RENA_OLT_2" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "RENA_OLT_3" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "RENA_OLT_4" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "RENA_OLT_5" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "CNCN_OLT_2" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "CNCN_OLT_3" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "CNCN_OLT_5" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "CNCN_OLT_6" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "QNTR_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "PNAB_OLT_2" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "PNAB_OLT_3" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "PLAC_OLT_2" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "PLAC_OLT_3" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "PLAC_OLT_5" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "PAPU_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "MIRA_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "LIBE_OLT_2" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "LIBE_OLT_3" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "LIBE_OLT_5" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 301", olt: "CASA_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "QLPU_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "QLPU_OLT_3" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "QLPU_OLT_4" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "QLPU_OLT_5" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "QLPU_OLT_6" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "QLPU_OLT_7" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "OLMU_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "VALM_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "VALM_OLT_2" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "NOGA_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "LLIG_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "LIMA_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "CCHA_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "HIJU_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 300", olt: "LCAL_OLT_1" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 201", olt: "RECR_OLT_2" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 201", olt: "RECR_OLT_3" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 201", olt: "RECR_OLT_4" },
+						{ pe: "PE2-RECREO", trunk: "ETH TRUNK 201", olt: "RECR_OLT_5" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 300", olt: "MEJI_OLT_1" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 300", olt: "TOCO_OLT_1" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 300", olt: "TOCO_OLT_2" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 207", olt: "ANT6_OLT_3" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 207", olt: "ANT6_OLT_4" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 207", olt: "ANT6_OLT_8" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 207", olt: "ANT6_OLT_9" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 207", olt: "ANT6_OLT_10" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 206", olt: "ANT1_OLT_2" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 206", olt: "ANT1_OLT_3" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 206", olt: "ANT1_OLT_9" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 206", olt: "ANT1_OLT_10" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 206", olt: "ANT1_OLT_11" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 202", olt: "ANT4_OLT_2" },
+						{ pe: "PE7-ANTOFA", trunk: "ETH TRUNK 202", olt: "ANT4_OLT_3" },
+						{ pe: "PE4-COPIAPO", trunk: "BU ETHER 200", olt: "COP1_OLT_3" },
+						{ pe: "PE4-COPIAPO", trunk: "BU ETHER 200", olt: "COP1_OLT_4" },
+						{ pe: "PE4-COPIAPO", trunk: "BU ETHER 200", olt: "COP1_OLT_5" },
+						{ pe: "PE4-COPIAPO", trunk: "BU ETHER 200", olt: "COP1_OLT_6" },
+						{ pe: "PE4-COPIAPO", trunk: "BU ETHER 200", olt: "COP1_OLT_7" },
+						{ pe: "PE4-COPIAPO", trunk: "BU ETHER 200", olt: "COP1_OLT_8" },
+						{ pe: "PE4-COPIAPO", trunk: "BU ETHER 200", olt: "COP1_OLT_9" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE1_OLT_3" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE1_OLT_5" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE1_OLT_6" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE1_OLT_7" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE3_OLT_3" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE3_OLT_4" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE3_OLT_5" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE3_OLT_7" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LSE3_OLT_8" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "OVAL_OLT_2" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "OVAL_OLT_3" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "OVAL_OLT_4" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "OVAL_OLT_5" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "OVAL_OLT_6" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "COQU_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "COQU_OLT_2" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "COQU_OLT_3" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "VALL_OLT_2" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "VALL_OLT_3" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LHRR_OLT_2" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LHRR_OLT_3" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "VICU_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "TONG_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LVIL_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "LTAC_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "ILLA_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 300", olt: "GUAN_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 200", olt: "LSE4_OLT_1" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 200", olt: "LSE4_OLT_2" },
+						{ pe: "PE6-LASERENA", trunk: "ETH TRUNK 200", olt: "LSE4_OLT_3" }
+					];
+
+					const makePeOltOption = function (value, label) {
+						const option = document.createElement('option');
+						option.value = value;
+						option.textContent = label;
+						return option;
+					};
+
+					const resetPeOltSelect = function (select, placeholder) {
+						select.innerHTML = '';
+						select.appendChild(makePeOltOption('', placeholder));
+					};
+
+					const populateFilters = function () {
+						const peValues = Array.from(new Set(PE_OLT_DATA.map(function (item) { return item.pe; }))).sort();
+						const oltValues = Array.from(new Set(PE_OLT_DATA.map(function (item) { return item.olt; }))).sort();
+
+						resetPeOltSelect(peOltPeSelect, 'Todos los PE');
+						peValues.forEach(function (pe) {
+							peOltPeSelect.appendChild(makePeOltOption(pe, pe));
+						});
+
+						resetPeOltSelect(peOltOltSelect, 'Todas las OLT');
+						oltValues.forEach(function (olt) {
+							peOltOltSelect.appendChild(makePeOltOption(olt, olt));
+						});
+					};
+
+					const renderRows = function (rows) {
+						peOltTableBody.innerHTML = '';
+						if (rows.length === 0) {
+							const emptyRow = document.createElement('tr');
+							const emptyCell = document.createElement('td');
+							emptyCell.colSpan = 3;
+							emptyCell.textContent = 'Sin datos.';
+							emptyRow.appendChild(emptyCell);
+							peOltTableBody.appendChild(emptyRow);
+							return;
+						}
+
+						const fragment = document.createDocumentFragment();
+						rows.forEach(function (item) {
+							const tr = document.createElement('tr');
+							const peCell = document.createElement('td');
+							peCell.textContent = item.pe;
+							tr.appendChild(peCell);
+							const trunkCell = document.createElement('td');
+							trunkCell.textContent = item.trunk;
+							tr.appendChild(trunkCell);
+							const oltCell = document.createElement('td');
+							oltCell.textContent = item.olt;
+							tr.appendChild(oltCell);
+							fragment.appendChild(tr);
+						});
+						peOltTableBody.appendChild(fragment);
+					};
+
+					const applyPeOltFilters = function () {
+						const selectedPe = peOltPeSelect.value;
+						const selectedOlt = peOltOltSelect.value;
+						const searchTerm = (peOltSearchInput.value || '').trim().toLowerCase();
+						const filtered = PE_OLT_DATA.filter(function (item) {
+							if (selectedPe && item.pe !== selectedPe) {
+								return false;
+							}
+							if (selectedOlt && item.olt !== selectedOlt) {
+								return false;
+							}
+							if (searchTerm) {
+								const peMatch = item.pe.toLowerCase().includes(searchTerm);
+								const trunkMatch = item.trunk.toLowerCase().includes(searchTerm);
+								const oltMatch = item.olt.toLowerCase().includes(searchTerm);
+								if (!peMatch && !trunkMatch && !oltMatch) {
+									return false;
+								}
+							}
+							return true;
+						});
+
+						renderRows(filtered);
+						peOltSummary.textContent = filtered.length > 0
+							? 'Mostrando ' + filtered.length + ' enlace(s) PE-OLT.'
+							: 'Sin resultados con los filtros aplicados.';
+					};
+
+					peOltPeSelect.addEventListener('change', applyPeOltFilters);
+					peOltOltSelect.addEventListener('change', applyPeOltFilters);
+					peOltSearchInput.addEventListener('input', applyPeOltFilters);
+
+					peOltReset.addEventListener('click', function () {
+						peOltPeSelect.value = '';
+						peOltOltSelect.value = '';
+						peOltSearchInput.value = '';
+						applyPeOltFilters();
+					});
+
+					populateFilters();
+					applyPeOltFilters();
+				}
+			});
+		</script>
+
+		<script>
+			(function () {
+				const RAW_ONNET_DATA = `
+	opciones:	GPON/XGP/XGSPON/25GSPON																																																								
+				NOMBRE DEL PERFIL COMERCIAL														SVLAN A (VPN TRUNKIP)						SVLAN B INTERNET						GESTION (IGUAL QUE EL DE MASIVO)	
+						speedPlan	downLink	upLink	fixedBW 	garanteedBW	IngressQoS Profile	0 (queue)	1	2	3	4	5	6	7	IngressQoS Profile	0	1	2	3	4	5	6	7	1	QUEUE
+		Perfil de Velocidad Uplink/Downlink (Mbps)			LINE-PROFILE HUAWEI	SRV-PROFILE-HUAWEI	Tecnología								1 (gemports)	2	3	4	5	6	7	8		1	2	3	4	5	6	7	8	1	GEMPORT
+	PERFIL	"Grupo A
+	Dato Privado"	GroupA	GroupA.1M_VPN	01/01	SSAA_GroupA.1M	SSAA_ONT_2	GPON	01/01	1	1	0	1	Ingress_Default	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.5M_VPN	05/05	SSAA_GroupA.5M	SSAA_ONT_2	GPON	05/05	5	5	0	5	Ingress_Default	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.10M_VPN	10/10	SSAA_GroupA.10M	SSAA_ONT_2	GPON	10/10	10	10	0	10	Ingress_Default	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.15M_VPN	15/15	SSAA_GroupA.15M	SSAA_ONT_2	GPON	15/15	15	15	0	15	Ingress_Default	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.20M_VPN	20/20	SSAA_GroupA.20M	SSAA_ONT_2	GPON	20/20	20	20	0	20	Ingress_Default	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.30M_VPN	30/30	SSAA_GroupA.30M	SSAA_ONT_2	GPON	30/30	30	30	0	30	Ingress_Default	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.40M_VPN	40/40	SSAA_GroupA.40M	SSAA_ONT_2	GPON	40/40	40	40	0	40	Ingress_Default	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.50M_VPN	50/50	SSAA_GroupA.50M	SSAA_ONT_2	GPON	50/50	50	50	0	50	Ingress_Default	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.60M_VPN	60/60	SSAA_GroupA.60M	SSAA_ONT_2	GPON	60/60	60	60	0	60	Ingress_Default	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.70M_VPN	70/70	SSAA_GroupA.70M	SSAA_ONT_2	GPON	70/70	70	70	0	70	Ingress_Default	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.80M_VPN	80/80	SSAA_GroupA.80M	SSAA_ONT_2	GPON	80/80	80	80	0	80	Ingress_Default	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupA	GroupA.90M_VPN	90/90	SSAA_GroupA.90M	SSAA_ONT_2	GPON	90/90	90	90	0	90	Ingress_Default	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+	PERFIL	"Grupo A
+	Dato Privado"	GroupA	GroupA.1M_ID	01/01	SSAA_GroupA.1M	SSAA_ONT_2	GPON	01/01	1	1	0	1	Ingress_Default									Ingress_Default	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR1M_PIR1M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.5M_ID	05/05	SSAA_GroupA.5M	SSAA_ONT_2	GPON	05/05	5	5	0	5	Ingress_Default									Ingress_Default	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR5M_PIR5M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.10M_ID	10/10	SSAA_GroupA.10M	SSAA_ONT_2	GPON	10/10	10	10	0	10	Ingress_Default									Ingress_Default	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR10M_PIR10M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.15M_ID	15/15	SSAA_GroupA.15M	SSAA_ONT_2	GPON	15/15	15	15	0	15	Ingress_Default									Ingress_Default	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR15M_PIR15M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.20M_ID	20/20	SSAA_GroupA.20M	SSAA_ONT_2	GPON	20/20	20	20	0	20	Ingress_Default									Ingress_Default	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR20M_PIR20M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.30M_ID	30/30	SSAA_GroupA.30M	SSAA_ONT_2	GPON	30/30	30	30	0	30	Ingress_Default									Ingress_Default	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR30M_PIR30M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.40M_ID	40/40	SSAA_GroupA.40M	SSAA_ONT_2	GPON	40/40	40	40	0	40	Ingress_Default									Ingress_Default	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR40M_PIR40M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.50M_ID	50/50	SSAA_GroupA.50M	SSAA_ONT_2	GPON	50/50	50	50	0	50	Ingress_Default									Ingress_Default	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR50M_PIR50M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.60M_ID	60/60	SSAA_GroupA.60M	SSAA_ONT_2	GPON	60/60	60	60	0	60	Ingress_Default									Ingress_Default	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR60M_PIR60M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.70M_ID	70/70	SSAA_GroupA.70M	SSAA_ONT_2	GPON	70/70	70	70	0	70	Ingress_Default									Ingress_Default	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR70M_PIR70M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.80M_ID	80/80	SSAA_GroupA.80M	SSAA_ONT_2	GPON	80/80	80	80	0	80	Ingress_Default									Ingress_Default	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR80M_PIR80M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+			GroupA	GroupA.90M_ID	90/90	SSAA_GroupA.90M	SSAA_ONT_2	GPON	90/90	90	90	0	90	Ingress_Default									Ingress_Default	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR90M_PIR90M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP	GESTION_TR069	
+	PERFIL	"Grupo B
+	Plan Nuevo BW Asegurado"	GroupB	GroupB.50M_VPN	50/50	SSAA_GroupB.50M	SSAA_ONT_2	GPON	50/50	50	50	0	5	Ingress_Default	SP_CIR5M_PIR50M_DSCP	SP_CIR5M_PIR50M_DSCP	SP_CIR5M_PIR50M_DSCP	SP_CIR5M_PIR50M_DSCP	SP_CIR5M_PIR50M_DSCP	SP_CIR5M_PIR50M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupB	GroupB.90M_VPN	90/90	SSAA_GroupB.90M	SSAA_ONT_2	GPON	90/90	90	90	0	9	Ingress_Default	SP_CIR9M_PIR90M_DSCP	SP_CIR9M_PIR90M_DSCP	SP_CIR9M_PIR90M_DSCP	SP_CIR9M_PIR90M_DSCP	SP_CIR9M_PIR90M_DSCP	SP_CIR9M_PIR90M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+			GroupB	GroupB.100M_VPN	100/100	SSAA_GroupB.100M	SSAA_ONT_2	GPON	100/100	100	100	0	10	Ingress_Default	SP_CIR10M_PIR100M_DSCP	SP_CIR10M_PIR100M_DSCP	SP_CIR10M_PIR100M_DSCP	SP_CIR10M_PIR100M_DSCP	SP_CIR10M_PIR100M_DSCP	SP_CIR10M_PIR100M_DSCP	SP_CIR256K_PIR512K_DSCP	SP_CIR256K_PIR512K_DSCP											GESTION_TR069	
+	...(rest of dataset continues for all rows)...
+	`;
+
+				if (typeof window !== "undefined") {
+					window.ONNET_QOS_DATA = RAW_ONNET_DATA;
+				}
+			})();
+		</script>
+
+	<script>
+		(function () {
+			const CODECS = {
+				g711: { perChannel: 90, policySuffix: "V711_", policyName: "VOIPG711" },
+				g723: { perChannel: 35, policySuffix: "V723_", policyName: "VOIPG723" },
+				g729: { perChannel: 45, policySuffix: "V729_", policyName: "VOIPG729" }
+			};
+
+			const fields = {};
+			document.querySelectorAll('[data-field]').forEach(function (node) {
+				fields[node.dataset.field] = node;
+			});
+
+			const inputs = Array.from(document.querySelectorAll('#kawesqarSection input, #kawesqarSection select'));
+
+			function parseNumber(value) {
+				const clean = parseFloat((value || '').toString().replace(/,/g, '.'));
+				return Number.isFinite(clean) ? clean : 0;
+			}
+
+			function toKbps(value, unit) {
+				if (!Number.isFinite(value) || value <= 0) {
+					return 0;
+				}
+				return unit === 'Kbps' ? value : value * 1024;
+			}
+
+			function formatNumber(value, decimals) {
+				const targetDecimals = Number.isInteger(decimals) ? decimals : 0;
+				if (!Number.isFinite(value)) {
+					return '0';
+				}
+				const factor = Math.pow(10, targetDecimals);
+				const rounded = Math.round(value * factor) / factor;
+				const formatted = rounded.toLocaleString('en-US', {
+					minimumFractionDigits: targetDecimals,
+					maximumFractionDigits: targetDecimals
+				});
+				return formatted.replace(/[.,]/g, '');
+			}
+
+			function sanitizeText(value) {
+				return (value || '').toUpperCase().replace(/[^A-Z0-9\/]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+			}
+
+			function assignText(fieldKey, value) {
+				if (fields[fieldKey]) {
+					fields[fieldKey].textContent = value;
+				}
+			}
+
+			function update() {
+				const classSpeedValue = parseNumber(document.getElementById('classSpeedValue').value);
+				const classSpeedUnit = document.getElementById('classSpeedUnit').value;
+				const voipChannels = parseNumber(document.getElementById('voipChannels').value);
+				const codecKey = document.getElementById('codec').value;
+				const codecInfo = CODECS[codecKey];
+				const videoCount = parseNumber(document.getElementById('videoCount').value);
+				const videoRate = parseNumber(document.getElementById('videoRate').value);
+				const dataCount = parseNumber(document.getElementById('dataCount').value);
+				const dataRate = parseNumber(document.getElementById('dataRate').value);
+				const policyPrefix = sanitizeText(document.getElementById('policyPrefix').value || '');
+				const customerName = sanitizeText(document.getElementById('customerName').value || '');
+				const serviceTag = sanitizeText(document.getElementById('serviceTag').value || '');
+
+				const vlanName = customerName || 'SIGLA';
+				const vlanCode = serviceTag || 'CODIGODESERVICIO';
+
+				assignText('vlanMplsZte', vlanName + '#M_ZTE#' + vlanCode);
+				assignText('vlanMplsWimax', vlanName + '#M_WMAX#' + vlanCode);
+				assignText('vlanMplsEth', vlanName + '#M#' + vlanCode);
+				assignText('vlanMplsRaisecom', vlanName + '#M_RCOM#' + vlanCode);
+				assignText('vlanMplsHuawei', vlanName + '#M_UA#' + vlanCode);
+				assignText('vlanMplsGpon', vlanName + '#M_GPON#' + vlanCode);
+				assignText('vlanInteZte', vlanName + '#INTE_ZTE#' + vlanCode);
+				assignText('vlanInteWimax', vlanName + '#INTE_WMAX#' + vlanCode);
+				assignText('vlanInteEth', vlanName + '#I#' + vlanCode);
+				assignText('vlanInteRaisecom', vlanName + '#I_RCOM#' + vlanCode);
+				assignText('vlanInteHuawei', vlanName + '#I_UA#' + vlanCode);
+				assignText('vlanInteGpon', vlanName + '#I_GPON#' + vlanCode);
+				assignText('vlanVpn', vlanName + '#VPNL2#' + vlanCode);
+
+				const baseKbps = toKbps(classSpeedValue, classSpeedUnit);
+				const baseKbps105 = baseKbps * 1.05;
+
+				const codecKbps = codecInfo ? codecInfo.perChannel : 0;
+				const voipKbps = voipChannels * codecKbps;
+				const videoKbps = videoCount * videoRate;
+				const dataKbps = dataCount * dataRate;
+
+				fields.classSpeed105Kbps.textContent = formatNumber(baseKbps105, 0);
+				fields.classSpeedKbps.textContent = formatNumber(baseKbps, 0);
+				fields.voipKbps.textContent = formatNumber(voipKbps, 0);
+				fields.videoKbps.textContent = formatNumber(videoKbps, 0);
+				fields.dataKbps.textContent = formatNumber(dataKbps, 0);
+
+				const ciscoVideoRemain = videoKbps === 0 ? 0 : (dataKbps > 0 ? 70 : 95);
+				const ciscoDataRemain = dataKbps === 0 ? 0 : (videoKbps > 0 ? 25 : 95);
+
+				const shapeBits = baseKbps105 * 1000;
+				fields.c12000ShapeBits.textContent = formatNumber(shapeBits, 0);
+				fields.c12000VoipBits.textContent = formatNumber(voipKbps * 1000, 0);
+				fields.c12000VideoRemain.textContent = formatNumber(ciscoVideoRemain, 0);
+				fields.c12000DataRemain.textContent = formatNumber(ciscoDataRemain, 0);
+
+				fields.c7200ShapeBits.textContent = formatNumber(shapeBits, 0);
+				fields.c7200VoipKbps.textContent = formatNumber(voipKbps, 0);
+				fields.c7200VideoRemain.textContent = formatNumber(ciscoVideoRemain, 0);
+				fields.c7200DataRemain.textContent = formatNumber(ciscoDataRemain, 0);
+
+				const c7200AtmClass = baseKbps * 1.25;
+				fields.c7200AtmClass.textContent = formatNumber(c7200AtmClass, 0);
+				fields.c7200AtmVoip.textContent = formatNumber(voipKbps, 0);
+				fields.c7200AtmBandwidth.textContent = formatNumber(baseKbps, 0);
+				fields.c7200AtmVbr.textContent = formatNumber(c7200AtmClass, 0);
+				fields.c7200AtmVideoRemain.textContent = formatNumber(ciscoVideoRemain, 0);
+				fields.c7200AtmDataRemain.textContent = formatNumber(ciscoDataRemain, 0);
+
+				const h5200Class = Math.max(0, baseKbps105 - voipKbps - videoKbps - dataKbps);
+				fields.h5200Class.textContent = formatNumber(h5200Class, 0);
+				fields.h5200Voip.textContent = formatNumber(voipKbps, 0);
+				fields.h5200Video.textContent = formatNumber(videoKbps, 0);
+				fields.h5200Data.textContent = formatNumber(dataKbps, 0);
+
+				const totalCapacityKbps = Math.max(0, baseKbps105);
+				let remainingCapacityKbps = totalCapacityKbps;
+
+				const allocateBandwidth = function (requestedKbps) {
+					if (remainingCapacityKbps <= 0 || totalCapacityKbps <= 0) {
+						return 0;
+					}
+					const safeRequest = Math.max(0, requestedKbps);
+					const allocatedKbps = Math.min(safeRequest, remainingCapacityKbps);
+					remainingCapacityKbps -= allocatedKbps;
+					return allocatedKbps;
+				};
+
+				const voipAllocated = allocateBandwidth(voipKbps);
+				const videoAllocated = allocateBandwidth(videoKbps);
+				const dataAllocated = allocateBandwidth(dataKbps);
+				const bestEffortAllocated = Math.max(0, remainingCapacityKbps);
+
+				const buildEntry = function (key, allocatedKbps) {
+					const precise = totalCapacityKbps > 0 ? (allocatedKbps * 100) / totalCapacityKbps : 0;
+					const floor = Math.floor(precise);
+					return {
+						key: key,
+						allocated: allocatedKbps,
+						floor: floor,
+						frac: precise - floor
+					};
+				};
+
+				const entries = [
+					buildEntry('voip', voipAllocated),
+					buildEntry('video', videoAllocated),
+					buildEntry('data', dataAllocated),
+					buildEntry('bestEffort', bestEffortAllocated)
+				];
+
+				let remainder = Math.max(0, 100 - entries.reduce(function (sum, entry) {
+						return sum + entry.floor;
+					}, 0));
+
+				while (remainder > 0) {
+					let candidate = entries[0];
+					for (let i = 1; i < entries.length; i++) {
+						if (entries[i].frac > candidate.frac) {
+							candidate = entries[i];
+						}
+					}
+					if (candidate.frac <= 0) {
+						entries[entries.length - 1].floor += remainder;
+						break;
+					}
+					candidate.floor += 1;
+					candidate.frac = 0;
+					remainder -= 1;
+				}
+
+				const percentFor = function (key) {
+					const found = entries.find(function (entry) {
+						return entry.key === key;
+					});
+					return found ? found.floor : 0;
+				};
+
+				const ne40VoipPercent = percentFor('voip');
+				const ne40VideoPercent = percentFor('video');
+				const ne40DataPercent = percentFor('data');
+				const ne40BePercent = percentFor('bestEffort');
+				const ne40Cir = Math.floor(baseKbps105 / 10);
+				const ne40Pir = baseKbps105;
+
+				fields.ne40VoipPercent.textContent = formatNumber(ne40VoipPercent, 0);
+				fields.ne40VideoPercent.textContent = formatNumber(ne40VideoPercent, 0);
+				fields.ne40DataPercent.textContent = formatNumber(ne40DataPercent, 0);
+				fields.ne40BePercent.textContent = formatNumber(ne40BePercent, 0);
+				fields.ne40Cir.textContent = formatNumber(ne40Cir, 0);
+				fields.ne40Pir.textContent = formatNumber(ne40Pir, 0);
+
+				const asrVoipPercent = ne40VoipPercent;
+				const asrVideoPercent = ne40VideoPercent;
+				const asrDataPercent = ne40DataPercent;
+				const asrBePercent = ne40BePercent;
+				const asrCir = ne40Cir;
+				const asrPir = ne40Pir;
+
+				fields.asrVoipKbps.textContent = formatNumber(voipKbps, 0);
+				fields.asrVoipPercent.textContent = formatNumber(asrVoipPercent, 0);
+				fields.asrVideoPercent.textContent = formatNumber(asrVideoPercent, 0);
+				fields.asrDataPercent.textContent = formatNumber(asrDataPercent, 0);
+				fields.asrBePercent.textContent = formatNumber(asrBePercent, 0);
+				fields.asrCir.textContent = formatNumber(asrCir, 0);
+				fields.asrPir.textContent = formatNumber(asrPir, 0);
+
+				const policySegments = [];
+				if (policyPrefix && policyPrefix !== '0') {
+					policySegments.push(policyPrefix);
+				}
+				if (voipChannels > 0 && codecInfo) {
+					policySegments.push(String(voipChannels) + codecInfo.policySuffix);
+				}
+				if (videoRate > 0) {
+					policySegments.push(String(videoCount) + 'VC' + String(videoRate) + '_');
+				}
+				if (dataRate > 0) {
+					policySegments.push(String(dataCount) + 'DG' + String(dataRate) + '_');
+				}
+
+				let bwLabel = '';
+				if (baseKbps > 0) {
+					if (classSpeedUnit === 'Mbps') {
+						bwLabel = 'BW' + String(classSpeedValue).replace(/\.0+$/, '') + 'M';
+					} else {
+						bwLabel = 'BW' + Math.round(baseKbps) + 'K';
+					}
+				}
+
+				const cisco12kPolicy = (policySegments.join('') + bwLabel) || '—';
+				fields.policyCisco12k.textContent = cisco12kPolicy;
+
+				let ciscoAtmPolicy = '—';
+				if (voipChannels > 0 && codecInfo) {
+					const base = policyPrefix && policyPrefix !== '0' ? policyPrefix : '';
+					ciscoAtmPolicy = base + String(voipChannels) + codecInfo.policyName;
+				}
+				fields.policyCiscoAtm.textContent = ciscoAtmPolicy;
+
+				const huaweiPolicyParts = [customerName || 'NOMBRECLIENTE'];
+				if (serviceTag) {
+					huaweiPolicyParts.push(serviceTag);
+				}
+				fields.policyHuaweiNe40.textContent = huaweiPolicyParts.join('_');
+
+				// Internet Dedicado calculations
+				const bwNational = parseNumber(document.getElementById('bwNational').value);
+				const bwInternational = parseNumber(document.getElementById('bwInternational').value);
+				const bwNationalPercent = parseNumber(document.getElementById('bwNationalPercent').value);
+				const bwInternationalPercent = parseNumber(document.getElementById('bwInternationalPercent').value);
+
+				const bwNationalKbps = toKbps(bwNational, 'Mbps');
+				const bwInternationalKbps = toKbps(bwInternational, 'Mbps');
+				const bwNationalPir = bwNationalKbps * 1.05;
+				const bwInternationalPir = bwInternationalKbps * 1.05;
+				const bwNationalCir = bwNationalPir * 0.1;
+				const bwInternationalCir = bwInternationalPir * 0.1;
+
+				fields.bwNationalKbps.textContent = formatNumber(bwNationalKbps, 0);
+				fields.bwInternationalKbps.textContent = formatNumber(bwInternationalKbps, 0);
+				fields.bwNationalPir.textContent = formatNumber(bwNationalPir, 0);
+				fields.bwInternationalPir.textContent = formatNumber(bwInternationalPir, 0);
+				fields.bwNationalCir.textContent = formatNumber(bwNationalCir, 0);
+				fields.bwInternationalCir.textContent = formatNumber(bwInternationalCir, 0);
+
+				const toBps = function (kbps) {
+					return kbps * 1000;
+				};
+
+				const nationalAvg = toBps(bwNationalKbps);
+				const internationalAvg = toBps(bwInternationalKbps);
+				const divisor = 5.33333333333333;
+
+				const nationalBurst = nationalAvg / divisor;
+				const internationalBurst = internationalAvg / divisor;
+				const nationalExceeded = nationalBurst * 2;
+				const internationalExceeded = internationalBurst * 2;
+
+				fields.bwNationalAvg.textContent = formatNumber(nationalAvg, 0);
+				fields.bwInternationalAvg.textContent = formatNumber(internationalAvg, 0);
+				fields.bwNationalBurst.textContent = formatNumber(nationalBurst, 0);
+				fields.bwInternationalBurst.textContent = formatNumber(internationalBurst, 0);
+				fields.bwNationalExceeded.textContent = formatNumber(nationalExceeded, 0);
+				fields.bwInternationalExceeded.textContent = formatNumber(internationalExceeded, 0);
+
+				// enforce percent display
+				document.getElementById('bwNationalPercent').value = formatNumber(bwNationalPercent, 0);
+				document.getElementById('bwInternationalPercent').value = formatNumber(bwInternationalPercent, 0);
+			}
+
+			inputs.forEach(function (input) {
+				input.addEventListener('input', update);
+				input.addEventListener('change', update);
+			});
+
+			update();
+
+			// Modal behavior
+			const modal = document.getElementById('equipmentModal');
+			const openBtn = document.getElementById('openEquipmentTable');
+			const closeBtn = document.getElementById('closeEquipmentTable');
+
+			const commandModal = document.getElementById('commandModal');
+			const openCommand = document.getElementById('openCommandCenter');
+			const closeCommand = document.getElementById('closeCommandCenter');
+
+			function openModal() {
+				modal.classList.add('show');
+			}
+
+			function closeModal() {
+				modal.classList.remove('show');
+			}
+
+			function openCommandModal() {
+				commandModal.classList.add('show');
+			}
+
+			function closeCommandModal() {
+				commandModal.classList.remove('show');
+			}
+
+			openBtn.addEventListener('click', openModal);
+			closeBtn.addEventListener('click', closeModal);
+			modal.addEventListener('click', function (event) {
+				if (event.target === modal) {
+					closeModal();
+				}
+			});
+
+			openCommand.addEventListener('click', openCommandModal);
+			closeCommand.addEventListener('click', closeCommandModal);
+			commandModal.addEventListener('click', function (event) {
+				if (event.target === commandModal) {
+					closeCommandModal();
+				}
+			});
+		})();
+	</script>
+</body>
+</html>
